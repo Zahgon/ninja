@@ -13,17 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.bodyparser;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
@@ -48,76 +45,29 @@ public class BodyParserEngineManagerImpl implements BodyParserEngineManager {
     @Inject
     public BodyParserEngineManagerImpl(Injector injector) {
         Map<String, Provider<? extends BodyParserEngine>> map = Maps.newHashMap();
-
         // Now lookup all explicit bindings, and find the ones that implement
         // BodyParserEngine
-        for (Map.Entry<Key<?>, Binding<?>> binding : injector.getBindings()
-                .entrySet()) {
-            if (BodyParserEngine.class.isAssignableFrom(binding.getKey()
-                    .getTypeLiteral().getRawType())) {
-                Provider<? extends BodyParserEngine> provider = (Provider) binding
-                        .getValue().getProvider();
+        for (Map.Entry<Key<?>, Binding<?>> binding : injector.getBindings().entrySet()) {
+            if (BodyParserEngine.class.isAssignableFrom(binding.getKey().getTypeLiteral().getRawType())) {
+                Provider<? extends BodyParserEngine> provider = (Provider) binding.getValue().getProvider();
                 map.put(provider.get().getContentType(), provider);
             }
         }
-
         this.contentTypeToBodyParserMap = ImmutableMap.copyOf(map);
-
         logBodyParserEngines();
     }
 
     @Override
     public Set<String> getContentTypes() {
-        return ImmutableSet.copyOf(contentTypeToBodyParserMap.keySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BodyParserEngine getBodyParserEngineForContentType(String contentType) {
-
-        Provider<? extends BodyParserEngine> provider = contentTypeToBodyParserMap
-                .get(contentType);
-
-        if (provider != null) {
-            return provider.get();
-        } else {
-            return null;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final protected void logBodyParserEngines() {
-        List<String> outputTypes = Lists.newArrayList(getContentTypes());
-        Collections.sort(outputTypes);
-
-        int maxContentTypeLen = 0;
-        int maxBodyParserEngineLen = 0;
-
-        for (String contentType : outputTypes) {
-
-            BodyParserEngine bodyParserEngine = getBodyParserEngineForContentType(contentType);
-
-            maxContentTypeLen = Math.max(maxContentTypeLen,
-                    contentType.length());
-            maxBodyParserEngineLen = Math.max(maxBodyParserEngineLen,
-                    bodyParserEngine.getClass().getName().length());
-
-        }
-
-        int borderLen = 6 + maxContentTypeLen + maxBodyParserEngineLen;
-        String border = Strings.padEnd("", borderLen, '-');
-
-        logger.info(border);
-        logger.info("Registered request bodyparser engines");
-        logger.info(border);
-
-        for (String contentType : outputTypes) {
-
-            BodyParserEngine templateEngine = getBodyParserEngineForContentType(contentType);
-            logger.info("{}  =>  {}",
-                    Strings.padEnd(contentType, maxContentTypeLen, ' '),
-                    templateEngine.getClass().getName());
-
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

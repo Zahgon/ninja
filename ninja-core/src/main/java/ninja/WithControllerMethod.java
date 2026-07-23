@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja;
 
 import ninja.ControllerMethods.ControllerMethod;
@@ -35,51 +34,50 @@ import ninja.ControllerMethods.ControllerMethod9;
  * @param <T> The result to return
  */
 public interface WithControllerMethod<T> {
-    
+
     T with(ControllerMethod controllerMethod);
-    
+
     default T with(ControllerMethod0 controllerMethod) {
-        return with((ControllerMethod)controllerMethod);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     default <A> T with(ControllerMethod1<A> controllerMethod) {
-        return with((ControllerMethod)controllerMethod);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    default <A,B> T with(ControllerMethod2<A,B> controllerMethod) {
-        return with((ControllerMethod)controllerMethod);
+
+    default <A, B> T with(ControllerMethod2<A, B> controllerMethod) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    default <A,B,C> T with(ControllerMethod3<A,B,C> controllerMethod) {
-        return with((ControllerMethod)controllerMethod);
+
+    default <A, B, C> T with(ControllerMethod3<A, B, C> controllerMethod) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    default <A,B,C,D> T with(ControllerMethod4<A,B,C,D> controllerMethod) {
-        return with((ControllerMethod)controllerMethod);
+
+    default <A, B, C, D> T with(ControllerMethod4<A, B, C, D> controllerMethod) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    default <A,B,C,D,E> T with(ControllerMethod5<A,B,C,D,E> controllerMethod) {
-        return with((ControllerMethod)controllerMethod);
+
+    default <A, B, C, D, E> T with(ControllerMethod5<A, B, C, D, E> controllerMethod) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    default <A,B,C,D,E,F> T with(ControllerMethod6<A,B,C,D,E,F> controllerMethod) {
-        return with((ControllerMethod)controllerMethod);
+
+    default <A, B, C, D, E, F> T with(ControllerMethod6<A, B, C, D, E, F> controllerMethod) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    default <A,B,C,D,E,F,G> T with(ControllerMethod7<A,B,C,D,E,F,G> controllerMethod) {
-        return with((ControllerMethod)controllerMethod);
+
+    default <A, B, C, D, E, F, G> T with(ControllerMethod7<A, B, C, D, E, F, G> controllerMethod) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    default <A,B,C,D,E,F,G,H> T with(ControllerMethod8<A,B,C,D,E,F,G,H> controllerMethod) {
-        return with((ControllerMethod)controllerMethod);
+
+    default <A, B, C, D, E, F, G, H> T with(ControllerMethod8<A, B, C, D, E, F, G, H> controllerMethod) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    default <A,B,C,D,E,F,G,H,I> T with(ControllerMethod9<A,B,C,D,E,F,G,H,I> controllerMethod) {
-        return with((ControllerMethod)controllerMethod);
+
+    default <A, B, C, D, E, F, G, H, I> T with(ControllerMethod9<A, B, C, D, E, F, G, H, I> controllerMethod) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    default <A,B,C,D,E,F,G,H,I,J> T with(ControllerMethod10<A,B,C,D,E,F,G,H,I,J> controllerMethod) {
-        return with((ControllerMethod)controllerMethod);
+
+    default <A, B, C, D, E, F, G, H, I, J> T with(ControllerMethod10<A, B, C, D, E, F, G, H, I, J> controllerMethod) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

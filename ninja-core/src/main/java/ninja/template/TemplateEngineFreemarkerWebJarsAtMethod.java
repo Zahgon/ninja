@@ -13,19 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.template;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import ninja.AssetsController;
 import ninja.Router;
 import ninja.utils.NinjaProperties;
-
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-
 import freemarker.template.SimpleScalar;
 import freemarker.template.TemplateBooleanModel;
 import freemarker.template.TemplateMethodModelEx;
@@ -33,53 +29,26 @@ import freemarker.template.TemplateModel;
 import freemarker.template.TemplateModelException;
 
 @Singleton
-public class TemplateEngineFreemarkerWebJarsAtMethod implements
-        TemplateMethodModelEx {
+public class TemplateEngineFreemarkerWebJarsAtMethod implements TemplateMethodModelEx {
 
     final static String APPLICATION_WEBJARS_PREFER_CDN = "application.webjars.prefer_cdn";
 
     final static String JSDELIVER_CDN = "//cdn.jsdelivr.net/webjars/";
 
     final boolean useCDN;
+
     final Router router;
+
     final TemplateEngineFreemarkerReverseRouteHelper templateEngineFreemarkerReverseRouteHelper;
 
     @Inject
-    public TemplateEngineFreemarkerWebJarsAtMethod(
-            NinjaProperties ninjaProperties,
-            Router router,
-            TemplateEngineFreemarkerReverseRouteHelper templateEngineFreemarkerReverseRouteHelper) {
-        
+    public TemplateEngineFreemarkerWebJarsAtMethod(NinjaProperties ninjaProperties, Router router, TemplateEngineFreemarkerReverseRouteHelper templateEngineFreemarkerReverseRouteHelper) {
         this.useCDN = ninjaProperties.getBooleanWithDefault(APPLICATION_WEBJARS_PREFER_CDN, false);
         this.router = router;
         this.templateEngineFreemarkerReverseRouteHelper = templateEngineFreemarkerReverseRouteHelper;
-
     }
 
     public TemplateModel exec(List args) throws TemplateModelException {
-
-        if (args.size() == 0) {
-            throw new TemplateModelException("Error. You must specify a webjars asset URL.");
-        }
-
-        // Allow a boolean as second argument to force webjars usage
-        if (useCDN && (args.size() == 1 || !((TemplateBooleanModel) args.get(1)).getAsBoolean())) {
-
-            String filename = ((SimpleScalar) args.get(0)).getAsString();
-            return new SimpleScalar(JSDELIVER_CDN + filename);
-
-        } else {
-
-            List argsWithControllerAndMethod = new ArrayList();
-            argsWithControllerAndMethod.add(AssetsController.class.getName());
-            argsWithControllerAndMethod.add("serveWebJars");
-            argsWithControllerAndMethod.add("fileName");
-            argsWithControllerAndMethod.addAll(args);
-
-            return templateEngineFreemarkerReverseRouteHelper.computeReverseRoute(
-                    argsWithControllerAndMethod);
-       
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

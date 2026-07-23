@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.servlet;
 
 import java.util.Set;
@@ -23,19 +22,13 @@ import javax.servlet.ServletException;
 
 /**
  * Programmatic initializing of NinjaFramework so that a web.xml is not required.
- * 
+ *
  * @author jjlauer
  */
 public class NinjaServletContainerInitializer implements ServletContainerInitializer {
 
     @Override
     public void onStartup(Set<Class<?>> c, ServletContext servletContext) throws ServletException {
-        servletContext.log("Initializing NinjaFramework in container...");
-        
-        servletContext.addListener(NinjaServletListener.class);
-        
-        servletContext.addFilter("NinjaServletFilter", NinjaServletFilter.class)
-            .addMappingForUrlPatterns(null, false, "/*");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

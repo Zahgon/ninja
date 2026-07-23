@@ -13,33 +13,34 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.exceptions;
 
 import ninja.Result;
 
 /**
  * A convenience unchecked exception for "rendering" exceptions.
- * 
+ *
  * Allows you to wrap any exception (checked or unchecked) and throw it along
  * with info about what...
- * 
+ *
  * Should signal a html error 400 - bad request (the client sent something strange).
- * 
+ *
  * Useful inside controllers or filters for instance.
- * 
+ *
  * Ninja is supposed to pick it up and render an appropriate error page.
- * 
  */
-public class RenderingException extends NinjaException {  
-    
+public class RenderingException extends NinjaException {
+
     final static String DEFAULT_MESSAGE = "Result rendering failed and that's all we know.";
-    
+
     private final String title;
+
     private final Result result;
+
     private final String sourcePath;
+
     private final int lineNumber;
-    
+
     public RenderingException() {
         this(DEFAULT_MESSAGE, null, null, null, null, -1);
     }
@@ -47,15 +48,15 @@ public class RenderingException extends NinjaException {
     public RenderingException(String message) {
         this(message, null, null, null, null, -1);
     }
-   
+
     public RenderingException(String message, Throwable cause) {
         this(message, cause, null, null, null, -1);
     }
-    
+
     public RenderingException(String message, Throwable cause, Result result, String sourcePath, int lineNumber) {
         this(message, cause, result, null, sourcePath, lineNumber);
     }
-    
+
     public RenderingException(String message, Throwable cause, Result result, String title, String sourcePath, int lineNumber) {
         super(Result.SC_500_INTERNAL_SERVER_ERROR, message, cause);
         this.title = title;
@@ -65,19 +66,18 @@ public class RenderingException extends NinjaException {
     }
 
     public String getTitle() {
-        return title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Result getResult() {
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getSourcePath() {
-        return sourcePath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getLineNumber() {
-        return lineNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

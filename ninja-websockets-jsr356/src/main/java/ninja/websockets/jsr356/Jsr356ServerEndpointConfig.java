@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.websockets.jsr356;
 
 import java.util.Collections;
@@ -28,62 +27,55 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class Jsr356ServerEndpointConfig implements ServerEndpointConfig {
+
     static private final Logger log = LoggerFactory.getLogger(Jsr356ServerEndpointConfig.class);
-    
+
     private final Jsr356ServerEndpointConfigurator configurator;
+
     private final Route route;
 
     public Jsr356ServerEndpointConfig(Route route) {
         this.configurator = new Jsr356ServerEndpointConfigurator();
         this.route = route;
     }
-    
+
     @Override
     public Class<?> getEndpointClass() {
-        log.trace("getEndpointClass()");
-        return Jsr356DelegatingEndpoint.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPath() {
-        log.trace("getPath()");
-        return this.route.getUri();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getSubprotocols() {
-        log.trace("getSubprotocols()");
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Extension> getExtensions() {
-        log.trace("getExtensions()");
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Configurator getConfigurator() {
-        log.trace("getConfigurator()");
-        return this.configurator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Class<? extends Encoder>> getEncoders() {
-        log.trace("getEncoders()");
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Class<? extends Decoder>> getDecoders() {
-        log.trace("getDecoders()");
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Map<String,Object> getUserProperties() {
-        log.trace("getUserProperties()");
-        return Collections.emptyMap();
+    public Map<String, Object> getUserProperties() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

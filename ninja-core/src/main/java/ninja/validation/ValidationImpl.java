@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.validation;
 
 import java.util.List;
 import java.util.Map;
-
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 
@@ -30,135 +28,90 @@ import com.google.common.collect.Maps;
  * @author Jonathan Lannoy
  */
 public class ValidationImpl implements Validation {
-    
+
     private final static String HIBERNATE_VALIDATION_PREFIX = "org.hibernate.";
-    
+
     private final static String JAVAX_VALIDATION_PREFIX = "javax.validation.";
 
     private final Map<String, List<ConstraintViolation>> violations = Maps.newHashMap();
 
     @Override
     public boolean hasViolations() {
-        return !this.violations.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public boolean hasViolation(String paramName) {
-        return this.violations.containsKey(paramName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public List<ConstraintViolation> getViolations() {
-        List<ConstraintViolation> sumViolations = Lists.newArrayList();
-        for(List<ConstraintViolation> fieldViolation : this.violations.values()) {
-            sumViolations.addAll(fieldViolation);
-        }
-        return sumViolations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public List<ConstraintViolation> getViolations(String paramName) {
-        if(this.violations.containsKey(paramName)) {
-            return this.violations.get(paramName);
-        } else {
-            return Lists.newArrayList();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void addViolation(ConstraintViolation violation) {
-        if(!this.violations.containsKey(violation.getFieldKey())) {
-            this.violations.put(violation.getFieldKey(), Lists.<ConstraintViolation>newArrayList());
-        }
-        this.violations.get(violation.getFieldKey()).add(violation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addFieldViolation(FieldViolation fieldViolation) {
-        this.addViolation(fieldViolation.constraintViolation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addFieldViolation(String field, ConstraintViolation constraintViolation) {
-        addFieldViolation(new FieldViolation(field, constraintViolation));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasFieldViolation(String field) {
-        return !this.getFieldViolations(field).isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<FieldViolation> getFieldViolations() {
-        List<FieldViolation> sumViolations = Lists.newArrayList();
-        for(ConstraintViolation violation : this.getViolations()) {
-            if(violation.getMessageKey() != null 
-                    && !violation.getMessageKey().startsWith(JAVAX_VALIDATION_PREFIX)
-                    && !violation.getMessageKey().startsWith(HIBERNATE_VALIDATION_PREFIX)) {
-                sumViolations.add(new FieldViolation(violation.getFieldKey(), violation));
-            }
-        }
-        return sumViolations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<FieldViolation> getFieldViolations(String field) {
-        List<FieldViolation> sumViolations = Lists.newArrayList();
-        for(ConstraintViolation violation : this.getViolations(field)) {
-            if(violation.getMessageKey() != null 
-                    && !violation.getMessageKey().startsWith(JAVAX_VALIDATION_PREFIX)
-                    && !violation.getMessageKey().startsWith(HIBERNATE_VALIDATION_PREFIX)) {
-                sumViolations.add(new FieldViolation(violation.getFieldKey(), violation));
-            }
-        }
-        return sumViolations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addBeanViolation(FieldViolation fieldViolation) {
-        this.addViolation(fieldViolation.constraintViolation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasBeanViolation(String field) {
-        return !this.getBeanViolations(field).isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasBeanViolations() {
-        return !this.getBeanViolations().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<FieldViolation> getBeanViolations() {
-        List<FieldViolation> sumViolations = Lists.newArrayList();
-        for(ConstraintViolation violation : this.getViolations()) {
-            if(violation.getMessageKey() != null 
-                    && (violation.getMessageKey().startsWith(JAVAX_VALIDATION_PREFIX)
-                    || violation.getMessageKey().startsWith(HIBERNATE_VALIDATION_PREFIX))) {
-                sumViolations.add(new FieldViolation(violation.getFieldKey(), 
-                        new ConstraintViolation(violation.getDefaultMessage(), null, null, violation.getMessageParams())));
-            }
-        }
-        return sumViolations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public List<FieldViolation> getBeanViolations(String field) {
-        List<FieldViolation> sumViolations = Lists.newArrayList();
-        for(ConstraintViolation violation : this.getViolations(field)) {
-            if(violation.getMessageKey() != null 
-                    && (violation.getMessageKey().startsWith(JAVAX_VALIDATION_PREFIX)
-                    || violation.getMessageKey().startsWith(HIBERNATE_VALIDATION_PREFIX))) {
-                sumViolations.add(new FieldViolation(violation.getFieldKey(), 
-                        new ConstraintViolation(violation.getDefaultMessage(), null, null, violation.getMessageParams())));
-            }
-        }
-        return sumViolations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ConstraintViolation> getGeneralViolations() {
-        return Lists.newArrayList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.params;
 
 import java.util.Optional;
@@ -22,12 +21,13 @@ import ninja.Context;
 /**
  * Argument extractor that wraps an extractor so that it can handle Optional<...>
  * in controller methods.
- * 
+ *
  * For example:
- * 
+ *
  *     myControllerMethod(@Param("param1") Optional<String> myValue)
  */
 class OptionalArgumentExtractor<T> implements ArgumentExtractor<Optional<T>> {
+
     private final ArgumentExtractor<T> wrapped;
 
     public OptionalArgumentExtractor(ArgumentExtractor<T> wrapped) {
@@ -36,16 +36,16 @@ class OptionalArgumentExtractor<T> implements ArgumentExtractor<Optional<T>> {
 
     @Override
     public Optional<T> extract(Context context) {
-        return Optional.ofNullable(wrapped.extract(context));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<Optional<T>> getExtractedType() {
-        throw new RuntimeException("This is a framework-internal ArgumentExtractor. This method should not be used by anyone.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFieldName() {
-        return wrapped.getFieldName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

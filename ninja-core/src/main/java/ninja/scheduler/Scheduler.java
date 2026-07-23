@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.scheduler;
 
 import java.lang.reflect.InvocationTargetException;
@@ -26,15 +25,12 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-
 import ninja.lifecycle.Dispose;
 import ninja.lifecycle.Start;
-
 import ninja.utils.AopUtils;
 import ninja.scheduler.cron.CronExpression;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import com.google.inject.ConfigurationException;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
@@ -47,51 +43,32 @@ import com.google.inject.name.Names;
  */
 @Singleton
 public class Scheduler {
+
     private static final Logger log = LoggerFactory.getLogger(Scheduler.class);
 
     @Inject
     private Injector injector;
+
     private volatile ScheduledExecutorService executor;
+
     private final List<Object> objectsToSchedule = Collections.synchronizedList(new ArrayList<Object>());
 
     @Start(order = 90)
     public void start() {
-        executor = Executors.newSingleThreadScheduledExecutor();
-        scheduleCachedObjects();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dispose(order = 90)
     public void dispose() {
-        executor.shutdown();
-        executor = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasScheduledMethod(Class<?> clazz) {
-
-        for (final Method method : AopUtils.isAopProxy(clazz)
-                ? clazz.getSuperclass().getMethods()
-                : clazz.getMethods()) {
-            Schedule schedule = method.getAnnotation(Schedule.class);
-            if (schedule != null) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void schedule(Object target) {
-        if (executor == null) {
-            objectsToSchedule.add(target);
-        } else {
-            for (final Method method : AopUtils.isAopProxy(target)
-                    ? target.getClass().getSuperclass().getMethods()
-                    : target.getClass().getMethods()) {
-                Schedule schedule = method.getAnnotation(Schedule.class);
-                if (schedule != null) {
-                    schedule(target, method, schedule);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void scheduleCachedObjects() {
@@ -112,33 +89,15 @@ public class Scheduler {
 
     private void scheduleCron(final Object target, final Method method, Schedule schedule) {
         final CronExpression cronExpression = new CronExpression(schedule.cron().trim());
-        final ZoneId zoneId = schedule.cronZone().equals(Schedule.NO_PROPERTY)
-                ? ZoneId.systemDefault()
-                : ZoneId.of(schedule.cronZone());
-
-        log.info("Scheduling method " + method.getName() + " on " + target
-                + " using CRON expression " + schedule.cron()
-                + " (TimeZone: " + zoneId + ")");
-
+        final ZoneId zoneId = schedule.cronZone().equals(Schedule.NO_PROPERTY) ? ZoneId.systemDefault() : ZoneId.of(schedule.cronZone());
+        log.info("Scheduling method " + method.getName() + " on " + target + " using CRON expression " + schedule.cron() + " (TimeZone: " + zoneId + ")");
         final Callable<Void> callable = new Callable<Void>() {
 
             @Override
             public Void call() {
-                executor.schedule(this, cronExpression.getNextDelayMilliseconds(zoneId), TimeUnit.MILLISECONDS);
-
-                try {
-                    method.invoke(target);
-                } catch (final Exception exception) {
-                    log.error("An error occurred during the execution of scheduled method {}::{}",
-                            target.getClass().getName(),
-                            method.getName(),
-                            exception);
-                }
-
-                return null;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
-
         executor.schedule(callable, cronExpression.getNextDelayMilliseconds(zoneId), TimeUnit.MILLISECONDS);
     }
 
@@ -172,22 +131,13 @@ public class Scheduler {
         if (initialDelay < 0) {
             initialDelay = delay;
         }
-
-        final String targetName = AopUtils.isAopProxy(target)
-                ? target.getClass().getSuperclass().getName()
-                : target.getClass().getName();
-        log.info("Scheduling method " + method.getName() + " on " + targetName + " to be run every " + delay
-                + " " + timeUnit + " after " + initialDelay + " " + timeUnit);
-
+        final String targetName = AopUtils.isAopProxy(target) ? target.getClass().getSuperclass().getName() : target.getClass().getName();
+        log.info("Scheduling method " + method.getName() + " on " + targetName + " to be run every " + delay + " " + timeUnit + " after " + initialDelay + " " + timeUnit);
         executor.scheduleWithFixedDelay(new Runnable() {
+
             @Override
             public void run() {
-                try {
-                    log.debug("Running scheduled method {} on {}", method.getName(), target);
-                    method.invoke(target);
-                } catch (Exception e) {
-                    log.error("Error invoking scheduled run of method " + method.getName() + " on " + target, e);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }, initialDelay, delay, timeUnit);
     }
@@ -200,5 +150,4 @@ public class Scheduler {
             return null;
         }
     }
-
 }

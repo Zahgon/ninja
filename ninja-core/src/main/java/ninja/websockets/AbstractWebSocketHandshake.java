@@ -13,40 +13,32 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.websockets;
 
 import java.util.Set;
 
 abstract public class AbstractWebSocketHandshake implements WebSocketHandshake {
-    
+
     private Set<String> requestedProtocols;
+
     private String selectedProtocol;
 
     @Override
     public Set<String> getRequestedProtocols() {
-        return requestedProtocols;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequestedProtocols(Set<String> requestedProtocols) {
-        this.requestedProtocols = requestedProtocols;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSelectedProtocol() {
-        return selectedProtocol;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean selectProtocol(String subprotocol) {
-        if (this.requestedProtocols == null
-                || this.requestedProtocols.isEmpty()
-                || !this.requestedProtocols.contains(subprotocol)) {
-            return false;
-        }
-        
-        this.selectedProtocol = subprotocol;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

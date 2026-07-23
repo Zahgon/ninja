@@ -13,19 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.template;
 
 import java.io.IOException;
 import java.io.Writer;
-
 import ninja.Context;
 import ninja.Result;
 import ninja.utils.ResponseStreams;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
@@ -36,34 +32,20 @@ public class TemplateEngineText implements TemplateEngine {
 
     @Inject
     public TemplateEngineText() {
-
     }
 
     @Override
     public void invoke(Context context, Result result) {
-
-        ResponseStreams responseStreams = context.finalizeHeaders(result);
-
-        try (Writer outputWriter = responseStreams.getWriter()) {
-
-           outputWriter.write(result.getRenderable().toString());
-
-        } catch (IOException e) {
-
-            logger.error("Error while rendering plain text", e);
-        }
-
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getContentType() {
-        return Result.TEXT_PLAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSuffixOfTemplatingEngine() {
-        // intentionally returns null...
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

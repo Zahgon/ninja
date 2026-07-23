@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.template;
 
 import java.util.Collections;
@@ -21,10 +20,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
@@ -48,83 +45,30 @@ public class TemplateEngineManagerImpl implements TemplateEngineManager {
 
     @Inject
     public TemplateEngineManagerImpl(Injector injector) {
-
         Map<String, Provider<? extends TemplateEngine>> map = new HashMap<>();
-
         // Now lookup all explicit bindings, and find the ones that implement
         // TemplateEngine
-        for (Map.Entry<Key<?>, Binding<?>> binding : injector.getBindings()
-                .entrySet()) {
-            if (TemplateEngine.class.isAssignableFrom(binding.getKey()
-                    .getTypeLiteral().getRawType())) {
-                Provider<? extends TemplateEngine> provider = (Provider) binding
-                        .getValue().getProvider();
+        for (Map.Entry<Key<?>, Binding<?>> binding : injector.getBindings().entrySet()) {
+            if (TemplateEngine.class.isAssignableFrom(binding.getKey().getTypeLiteral().getRawType())) {
+                Provider<? extends TemplateEngine> provider = (Provider) binding.getValue().getProvider();
                 map.put(provider.get().getContentType(), provider);
             }
         }
-
         this.contentTypeToTemplateEngineMap = ImmutableMap.copyOf(map);
-
         logTemplateEngines();
     }
 
     @Override
     public Set<String> getContentTypes() {
-        return ImmutableSet.copyOf(contentTypeToTemplateEngineMap.keySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TemplateEngine getTemplateEngineForContentType(String contentType) {
-        Provider<? extends TemplateEngine> provider = contentTypeToTemplateEngineMap
-                .get(contentType);
-
-        if (provider != null) {
-            return provider.get();
-        } else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final protected void logTemplateEngines() {
-        List<String> outputTypes = Lists.newArrayList(getContentTypes());
-        Collections.sort(outputTypes);
-
-        if (outputTypes.isEmpty()) {
-
-            logger.error("No registered template engines?! Please install a template module!");
-            return;
-
-        }
-
-        int maxContentTypeLen = 0;
-        int maxTemplateEngineLen = 0;
-
-        for (String contentType : outputTypes) {
-
-            TemplateEngine templateEngine = getTemplateEngineForContentType(contentType);
-
-            maxContentTypeLen = Math.max(maxContentTypeLen,
-                    contentType.length());
-            maxTemplateEngineLen = Math.max(maxTemplateEngineLen,
-                    templateEngine.getClass().getName().length());
-
-        }
-
-        int borderLen = 6 + maxContentTypeLen + maxTemplateEngineLen;
-        String border = Strings.padEnd("", borderLen, '-');
-
-        logger.info(border);
-        logger.info("Registered response template engines");
-        logger.info(border);
-
-        for (String contentType : outputTypes) {
-
-            TemplateEngine templateEngine = getTemplateEngineForContentType(contentType);
-            logger.info("{}  =>  {}",
-                    Strings.padEnd(contentType, maxContentTypeLen, ' '),
-                    templateEngine.getClass().getName());
-
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

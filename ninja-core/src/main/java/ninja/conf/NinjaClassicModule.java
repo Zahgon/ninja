@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.conf;
 
 import ninja.cache.Cache;
 import ninja.cache.CacheProvider;
 import ninja.utils.ObjectMapperProvider;
 import ninja.utils.XmlMapperProvider;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.google.inject.AbstractModule;
@@ -39,22 +37,27 @@ import ninja.utils.NinjaProperties;
 import ninja.scheduler.SchedulerSupport;
 
 /**
- * The classic configuration of the ninja framework (jackson, freemarker, 
+ * The classic configuration of the ninja framework (jackson, freemarker,
  * postoffice, etc.)
  */
 public class NinjaClassicModule extends AbstractModule {
 
     private final NinjaProperties ninjaProperties;
+
     private boolean freemarker;
+
     private boolean json;
+
     private boolean xml;
+
     private boolean cache;
+
     private boolean scheduler;
 
     public NinjaClassicModule(NinjaProperties ninjaProperties) {
         this(ninjaProperties, true);
     }
-    
+
     public NinjaClassicModule(NinjaProperties ninjaProperties, boolean defaultEnabled) {
         this.ninjaProperties = ninjaProperties;
         this.freemarker = defaultEnabled;
@@ -65,73 +68,27 @@ public class NinjaClassicModule extends AbstractModule {
     }
 
     public NinjaClassicModule freemarker(boolean enabled) {
-        this.freemarker = enabled;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public NinjaClassicModule json(boolean enabled) {
-        this.json = enabled;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public NinjaClassicModule xml(boolean enabled) {
-        this.xml = enabled;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public NinjaClassicModule cache(boolean enabled) {
-        this.cache = enabled;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public NinjaClassicModule scheduler(boolean scheduler) {
-        this.scheduler = scheduler;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configure() {
-        // NOTE: these are grouped to line up with third-party dependencies
-        // (e.g. jackson supports templates & body parsers)
-        
-        // Text & post require no 3rd party libs
-        bind(TemplateEngineText.class);
-        bind(BodyParserEnginePost.class);
-        bind(BodyParserEngineMultipartPost.class);
-        
-        // Freemarker
-        if (freemarker) {
-            bind(TemplateEngineFreemarker.class);
-        }
-        
-        // Jackson json support
-        if (json) {
-            OptionalBinder.newOptionalBinder(binder(), ObjectMapper.class)
-                .setDefault().toProvider(ObjectMapperProvider.class).in(Singleton.class);
-
-            bind(TemplateEngineJson.class);
-            bind(TemplateEngineJsonP.class);
-            bind(BodyParserEngineJson.class);
-        }
-        
-        // Jackson xml support
-        if (xml) {
-            OptionalBinder.newOptionalBinder(binder(), XmlMapper.class)
-                .setDefault().toProvider(XmlMapperProvider.class).in(Singleton.class);
-
-            bind(TemplateEngineXml.class);
-            bind(BodyParserEngineXml.class);
-        }
-
-        // Cache
-        if (cache) {
-            bind(Cache.class).toProvider(CacheProvider.class);
-        }
-
-        // Scheduler
-        if (scheduler) {
-            install(SchedulerSupport.getModule());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

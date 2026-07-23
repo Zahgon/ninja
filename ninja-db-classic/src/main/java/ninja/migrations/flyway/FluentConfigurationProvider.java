@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.migrations.flyway;
 
 import com.google.inject.Provider;
@@ -29,7 +28,6 @@ public class FluentConfigurationProvider implements Provider<FluentConfiguration
 
     @Override
     public FluentConfiguration get() {
-        return Flyway.configure();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

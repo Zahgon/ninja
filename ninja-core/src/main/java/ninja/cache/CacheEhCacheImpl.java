@@ -13,18 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.cache;
 
 import java.util.HashMap;
 import java.util.Map;
-
 import net.sf.ehcache.CacheManager;
 import net.sf.ehcache.Element;
 import ninja.lifecycle.Dispose;
-
 import org.slf4j.Logger;
-
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
@@ -38,9 +34,8 @@ import com.google.inject.Singleton;
  * See https://www.ehcache.org/
  *
  * expiration is specified in seconds
- * 
+ *
  * Heavily inspired by excellent Play! 1.2.5 implementation.
- * 
  */
 @Singleton
 public class CacheEhCacheImpl implements Cache {
@@ -62,119 +57,59 @@ public class CacheEhCacheImpl implements Cache {
     }
 
     public void add(String key, Object value, int expiration) {
-        if (ehCache.get(key) != null) {
-            return;
-        }
-        Element element = new Element(key, value);
-        element.setTimeToLive(expiration);
-        ehCache.put(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void clear() {
-        ehCache.removeAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized long decr(String key, int by) {
-        Element e = ehCache.get(key);
-        if (e == null) {
-            return -1;
-        }
-        long newValue = ((Number) e.getObjectValue()).longValue() - by;
-        Element newE = new Element(key, newValue);
-        newE.setTimeToLive(e.getTimeToLive());
-        ehCache.put(newE);
-        return newValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void delete(String key) {
-        ehCache.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object get(String key) {
-        Element e = ehCache.get(key);
-        return (e == null) ? null : e.getObjectValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> get(String[] keys) {
-        Map<String, Object> result = new HashMap<String, Object>(keys.length);
-        for (String key : keys) {
-            result.put(key, get(key));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized long incr(String key, int by) {
-        Element e = ehCache.get(key);
-        if (e == null) {
-            return -1;
-        }
-        long newValue = ((Number) e.getObjectValue()).longValue() + by;
-        Element newE = new Element(key, newValue);
-        newE.setTimeToLive(e.getTimeToLive());
-        ehCache.put(newE);
-        return newValue;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void replace(String key, Object value, int expiration) {
-        if (ehCache.get(key) == null) {
-            return;
-        }
-        Element element = new Element(key, value);
-        element.setTimeToLive(expiration);
-        ehCache.put(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean safeAdd(String key, Object value, int expiration) {
-        try {
-            add(key, value, expiration);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean safeDelete(String key) {
-        try {
-            delete(key);
-            return true;
-        } catch (Exception e) {
-            logger.error(e.toString(), e);
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean safeReplace(String key, Object value, int expiration) {
-        try {
-            replace(key, value, expiration);
-            return true;
-        } catch (Exception e) {
-            logger.error(e.toString(), e);
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean safeSet(String key, Object value, int expiration) {
-        try {
-            set(key, value, expiration);
-            return true;
-        } catch (Exception e) {
-            logger.error(e.toString(), e);
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void set(String key, Object value, int expiration) {
-        Element element = new Element(key, value);
-        element.setTimeToLive(expiration);
-        ehCache.put(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dispose
     public void stop() {
-        if (ehCacheManager != null) {
-            ehCacheManager.shutdown();            
-        }
-        
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

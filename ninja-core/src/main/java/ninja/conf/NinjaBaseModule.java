@@ -13,20 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.conf;
 
 import ninja.*;
 import ninja.utils.LoggerProvider;
 import ninja.utils.NinjaProperties;
 import ninja.utils.NinjaPropertiesImpl;
-
 import org.slf4j.Logger;
-
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
-
 import ninja.lifecycle.LifecycleSupport;
 import ninja.params.ParamParser;
 
@@ -43,22 +39,6 @@ public class NinjaBaseModule extends AbstractModule {
 
     @Override
     public void configure() {
-        System.setProperty("file.encoding", "utf-8");
-        
-        // Lifecycle support
-        install(LifecycleSupport.getModule());
-
-        // Routing
-        Multibinder.newSetBinder(binder(), ParamParser.class);
-        bind(RouteBuilder.class).to(RouteBuilderImpl.class);
-        bind(Router.class).to(RouterImpl.class).in(Singleton.class);
-
-        // Logging
-        bind(Logger.class).toProvider(LoggerProvider.class);
-
-        // Bind the configuration into Guice
-        ninjaProperties.bindProperties(binder());
-        bind(NinjaProperties.class).toInstance(ninjaProperties);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

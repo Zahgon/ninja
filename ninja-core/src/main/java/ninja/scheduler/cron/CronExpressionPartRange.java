@@ -21,6 +21,7 @@ package ninja.scheduler.cron;
 class CronExpressionPartRange extends CronExpressionPartStepValue {
 
     private final int min;
+
     private final int max;
 
     /**
@@ -32,33 +33,17 @@ class CronExpressionPartRange extends CronExpressionPartStepValue {
      */
     public CronExpressionPartRange(final int stepValue, final int min, final int max) {
         super(stepValue);
-
         this.min = min;
         this.max = max;
     }
 
     @Override
     public boolean isNotCompliant(final int value) {
-        return super.isNotCompliant(value) ^ (value >= min && value <= max);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void assertViolation(final int allowedMinStepValue,
-                                final int allowedMaxStepValue,
-                                final int allowedMinValue,
-                                final int allowedMaxValue) {
-        super.assertViolation(allowedMinStepValue, allowedMaxStepValue, allowedMinValue, allowedMaxValue);
-
-        if ((min < allowedMinValue) || (max > allowedMaxValue)) {
-            throw new BadCronExpressionException(
-                    "Range value '%s..%s' is invalid. Allowed Range is '%s..%s'.",
-                    min,
-                    max,
-                    allowedMinValue,
-                    allowedMaxValue);
-        }
-        if (min > max) {
-            throw new BadCronExpressionException("Min value '%s' can't be higher than Max value '%s'", min, max);
-        }
+    public void assertViolation(final int allowedMinStepValue, final int allowedMaxStepValue, final int allowedMinValue, final int allowedMaxValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

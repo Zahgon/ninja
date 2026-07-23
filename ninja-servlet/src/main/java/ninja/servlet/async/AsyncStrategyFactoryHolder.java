@@ -13,13 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.servlet.async;
 
 import javax.servlet.http.HttpServletRequest;
-
 import ninja.utils.ResultHandler;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -27,34 +24,13 @@ import org.slf4j.LoggerFactory;
  * @author James Roper
  */
 public class AsyncStrategyFactoryHolder {
-    private static final Logger log = LoggerFactory
-            .getLogger(AsyncStrategyFactoryHolder.class);
+
+    private static final Logger log = LoggerFactory.getLogger(AsyncStrategyFactoryHolder.class);
+
     private static volatile AsyncStrategyFactory instance;
 
     public static AsyncStrategyFactory getInstance(HttpServletRequest request) {
-        if (instance == null) {
-            AsyncStrategyFactory factory;
-            if (isAsyncSupported(request)) {
-                factory = new AsyncStrategyFactory() {
-                    @Override
-                    public AsyncStrategy createStrategy(HttpServletRequest request,
-                                                        ResultHandler resultHandler) {
-                        return new Servlet3AsyncStrategy(resultHandler, request);
-                    }
-                };
-            } else {
-                log.warn("Servlet 3 container not detected, async controllers will block");
-                factory = new AsyncStrategyFactory() {
-                    @Override
-                    public AsyncStrategy createStrategy(HttpServletRequest request,
-                                                        ResultHandler resultHandler) {
-                        return new BlockingAsyncStrategy();
-                    }
-                };
-            }
-            instance = factory;
-        }
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isAsyncSupported(HttpServletRequest request) {

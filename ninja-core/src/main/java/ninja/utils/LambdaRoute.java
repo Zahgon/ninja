@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.utils;
 
 import java.lang.reflect.Method;
@@ -21,9 +20,11 @@ import java.util.Optional;
 import ninja.ControllerMethods.ControllerMethod;
 
 public class LambdaRoute {
-    
+
     private final Method functionalMethod;
+
     private final Optional<Method> implementationMethod;
+
     private final Optional<Object> targetObject;
 
     public LambdaRoute(Method functionalMethod, Method implementationMethod, Object targetObject) {
@@ -33,49 +34,18 @@ public class LambdaRoute {
     }
 
     public Method getFunctionalMethod() {
-        return functionalMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Method> getImplementationMethod() {
-        return implementationMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Object> getTargetObject() {
-        return targetObject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    static public LambdaRoute resolve(ControllerMethod controllerMethod) {
-        try {
-            Lambdas.LambdaInfo lambdaInfo = Lambdas.reflect(controllerMethod);
 
-            switch (lambdaInfo.getKind()) {
-                case ANY_INSTANCE_METHOD_REFERENCE:
-                case STATIC_METHOD_REFERENCE:
-                    // call impl method just like before Java 8
-                    return new LambdaRoute(lambdaInfo.getImplementationMethod(), null, null);
-                case SPECIFIC_INSTANCE_METHOD_REFERENCE:
-                case ANONYMOUS_METHOD_REFERENCE:
-                    // only safe to use the impl method for argument types if
-                    // the number of arguments matches between the methods
-                    if (lambdaInfo.areMethodParameterCountsEqual()) {
-                        return new LambdaRoute(
-                            lambdaInfo.getFunctionalMethod(),
-                            lambdaInfo.getImplementationMethod(),
-                            controllerMethod);
-                    }
-            }
-        } catch (IllegalArgumentException e) {
-            // unable to detect lambda (e.g. such as anonymous/concrete class)
-        }
-        
-        // fallback to simple call the "apply" method on the supplied method instance
-        try {
-            Method functionalMethod = Lambdas.getMethod(controllerMethod.getClass(), "apply");
-            functionalMethod.setAccessible(true);
-            return new LambdaRoute(functionalMethod, null, controllerMethod);
-        } catch (NoSuchMethodException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    static public LambdaRoute resolve(ControllerMethod controllerMethod) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

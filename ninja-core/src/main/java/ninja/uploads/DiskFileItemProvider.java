@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.uploads;
 
 import java.io.File;
@@ -23,13 +22,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
-
 import ninja.utils.NinjaConstant;
 import ninja.utils.NinjaProperties;
-
 import org.apache.commons.fileupload.FileItemHeaders;
 import org.apache.commons.fileupload.FileItemStream;
-
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
@@ -39,13 +35,12 @@ import com.google.inject.Singleton;
  * and can be changed using "uploads.temp_folder" ninja property.
  * <br><br>
  * Temporary files are automatically deleted at the end or the request.
- * 
- * @author Christian Bourgeois
  *
+ * @author Christian Bourgeois
  */
 @Singleton
 public class DiskFileItemProvider implements FileItemProvider {
-    
+
     private File tmpFolder;
 
     @Inject
@@ -59,61 +54,9 @@ public class DiskFileItemProvider implements FileItemProvider {
             tmpFolder.mkdirs();
         }
     }
-    
+
     @Override
     public FileItem create(FileItemStream item) {
-        
-        File tmpFile = null;
-        
-        // do copy
-        try (InputStream is = item.openStream()) {
-            tmpFile = File.createTempFile("nju", null, tmpFolder);
-            Files.copy(is, tmpFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException e) {
-            throw new RuntimeException("Failed to create temporary uploaded file on disk", e);
-        }
-
-        // return
-        final String name = item.getName();
-        final File file = tmpFile;
-        final String contentType = item.getContentType();
-        final FileItemHeaders headers = item.getHeaders();
-        
-        return new FileItem() {
-            @Override
-            public String getFileName() {
-                return name;
-            }
-            @Override
-            public InputStream getInputStream() {
-                try {
-                    return new FileInputStream(file);
-                } catch (FileNotFoundException e) {
-                    throw new RuntimeException("Failed to read temporary uploaded file from disk", e);
-                }
-            }
-            @Override
-            public File getFile() {
-                return file;
-            }
-            @Override
-            public String getContentType() {
-                return contentType;
-            }
-            @Override
-            public FileItemHeaders getHeaders() {
-                return headers;
-            }
-            @Override
-            public void cleanup() {
-                // try to delete temporary file, silently fail on error
-                try {
-                    file.delete();
-                } catch (Exception e) {
-                }
-            }
-        };
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

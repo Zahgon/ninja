@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.standalone;
 
 import com.google.inject.Injector;
@@ -21,47 +20,37 @@ import ninja.Bootstrap;
 import ninja.utils.NinjaPropertiesImpl;
 
 public class NinjaConsole extends AbstractConsole<NinjaConsole> {
-    
+
     private ConsoleBootstrap bootstrap;
-    
+
     public NinjaConsole() {
         super("NinjaConsole");
     }
-    
-    public static void main(String [] args) throws Exception {
-        // create new instance and run it
-        new NinjaConsole().start();
+
+    public static void main(String[] args) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Injector getInjector() {
-        checkStarted();
-        return this.bootstrap.getInjector();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void doConfigure() throws Exception {
-        // create new bootstrap to kickoff ninja
-        this.bootstrap = new ConsoleBootstrap(ninjaProperties);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void doStart() throws Exception {
-        try {
-            this.bootstrap.boot();
-        } catch (Exception e) {
-            throw tryToUnwrapInjectorException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void doShutdown() {
-        if (this.bootstrap != null) {
-            this.bootstrap.shutdown();
-            this.bootstrap = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     static public class ConsoleBootstrap extends Bootstrap {
 
         public ConsoleBootstrap(NinjaPropertiesImpl ninjaProperties) {
@@ -70,9 +59,7 @@ public class NinjaConsole extends AbstractConsole<NinjaConsole> {
 
         @Override
         public void initRoutes() throws Exception {
-            // do nothing in console apps
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-    
 }

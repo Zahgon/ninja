@@ -13,14 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.utils;
 
 public enum NinjaMode {
 
-    prod(NinjaConstant.MODE_PROD), 
-    dev(NinjaConstant.MODE_DEV), 
-    test(NinjaConstant.MODE_TEST);
+    prod(NinjaConstant.MODE_PROD), dev(NinjaConstant.MODE_DEV), test(NinjaConstant.MODE_TEST);
 
     private String mode;
 
@@ -29,7 +26,6 @@ public enum NinjaMode {
     }
 
     public String toString() {
-        return mode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

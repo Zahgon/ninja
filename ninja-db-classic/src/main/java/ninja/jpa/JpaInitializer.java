@@ -13,52 +13,39 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.jpa;
 
 import ninja.lifecycle.Dispose;
 import ninja.lifecycle.Start;
-
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import com.google.inject.persist.PersistService;
 
 /**
  * Initializes the guice-persist JPA support.
- * 
+ *
  * Please note that we are using @Start annotation of Ninja
  * to start up the service.
- * 
- * @author ra
  *
+ * @author ra
  */
 @Singleton
 public class JpaInitializer {
-    
-    private PersistService persistService;
 
+    private PersistService persistService;
 
     @Inject
     JpaInitializer(PersistService persistService) {
-        
-        this.persistService = persistService;     
-
+        this.persistService = persistService;
     }
-    
-    
+
     @Start(order = 10)
     public void start() {
-        
-        persistService.start();        
-        // At this point JPA is started and ready.
-        
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Dispose(order = 10)
     public void stop() {
-        // We are nice and stop the persist service at the end...
-        persistService.stop();        
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

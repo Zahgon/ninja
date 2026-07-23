@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja;
 
 import java.io.BufferedReader;
@@ -21,22 +20,21 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
-
 import ninja.session.FlashScope;
 import ninja.session.Session;
 import ninja.uploads.FileItem;
 import ninja.utils.ResponseStreams;
 import ninja.validation.Validation;
-
 import org.apache.commons.fileupload.FileItemIterator;
 
 /**
  * A wrapped context. Useful if filters want to modify the context before
  * sending it on.
- * 
+ *
  * @author James Roper
  */
 public class WrappedContext implements Context {
+
     private final Context wrapped;
 
     public WrappedContext(Context wrapped) {
@@ -45,306 +43,306 @@ public class WrappedContext implements Context {
 
     @Override
     public String getRequestUri() {
-        return wrapped.getRequestUri();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getRequestParameterString() {
-        return wrapped.getRequestParameterString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHostname() {
-        return wrapped.getHostname();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getScheme() {
-        return wrapped.getScheme();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getRemoteAddr() {
-        return wrapped.getRemoteAddr();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FlashScope getFlashCookie() {
-        return wrapped.getFlashCookie();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Session getSessionCookie() {
-        return wrapped.getSessionCookie();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public FlashScope getFlashScope() {
-        return wrapped.getFlashScope();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Session getSession() {
-        return wrapped.getSession();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getParameter(String key) {
-        return wrapped.getParameter(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getParameterValues(String name) {
-        return wrapped.getParameterValues(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getParameter(String key, String defaultValue) {
-        return wrapped.getParameter(key, defaultValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getParameterAsInteger(String key) {
-        return wrapped.getParameterAsInteger(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getParameterAsInteger(String key, Integer defaultValue) {
-        return wrapped.getParameterAsInteger(key, defaultValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FileItem getParameterAsFileItem(String key) {
-        return wrapped.getParameterAsFileItem(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<FileItem> getParameterAsFileItems(String name) {
-        return wrapped.getParameterAsFileItems(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, List<FileItem>> getParameterFileItems() {
-        return wrapped.getParameterFileItems();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T getParameterAs(String key, Class<T> clazz) {
-        return wrapped.getParameterAs(key, clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T getParameterAs(String key, Class<T> clazz, T defaultValue) {
-        return wrapped.getParameterAs(key, clazz, defaultValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPathParameter(String key) {
-        return wrapped.getPathParameter(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getPathParameterAsInteger(String key) {
-        return wrapped.getPathParameterAsInteger(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String[]> getParameters() {
-        return wrapped.getParameters();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHeader(String name) {
-        return wrapped.getHeader(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getHeaders(String name) {
-        return wrapped.getHeaders(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, List<String>> getHeaders() {
-        return wrapped.getHeaders();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getCookieValue(String name) {
-        return wrapped.getCookieValue(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T parseBody(Class<T> classOfT) {
-        return wrapped.parseBody(classOfT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAsync() {
-        return wrapped.isAsync();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void handleAsync() {
-        wrapped.handleAsync();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void returnResultAsync(Result result) {
-        wrapped.returnResultAsync(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void asyncRequestComplete() {
-        wrapped.asyncRequestComplete();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Result controllerReturned() {
-        return wrapped.controllerReturned();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResponseStreams finalizeHeaders(Result result) {
-        return wrapped.finalizeHeaders(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public ResponseStreams finalizeHeadersWithoutFlashAndSessionCookie(Result result) {
-        return wrapped.finalizeHeadersWithoutFlashAndSessionCookie(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream getInputStream() throws IOException {
-        return wrapped.getInputStream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BufferedReader getReader() throws IOException {
-        return wrapped.getReader();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getRequestContentType() {
-        return wrapped.getRequestContentType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Route getRoute() {
-        return wrapped.getRoute();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isMultipart() {
-        return wrapped.isMultipart();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FileItemIterator getFileItemIterator() {
-        return wrapped.getFileItemIterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getRequestPath() {
-        return wrapped.getRequestPath();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Validation getValidation() {
-        return wrapped.getValidation();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPathParameterEncoded(String key) {
-        return wrapped.getPathParameterEncoded(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getAcceptContentType() {
-        return wrapped.getAcceptContentType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getAcceptEncoding() {
-        return wrapped.getAcceptEncoding();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getAcceptLanguage() {
-        return wrapped.getAcceptLanguage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getAcceptCharset() {
-        return wrapped.getAcceptCharset();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Cookie getCookie(String cookieName) {
-        return wrapped.getCookie(cookieName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasCookie(String cookieName) {
-        return wrapped.hasCookie(cookieName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Cookie> getCookies() {
-        return wrapped.getCookies();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMethod() {
-        return wrapped.getMethod();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getAttribute(String name) {
-        return wrapped.getAttribute(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T getAttribute(String name, Class<T> clazz) {
-        return wrapped.getAttribute(name, clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setAttribute(String name, Object value) {
-        wrapped.setAttribute(name, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
-    public Map<String,Object> getAttributes() {
-        return wrapped.getAttributes();
+    public Map<String, Object> getAttributes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getContextPath() {
-        return wrapped.getContextPath();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isRequestJson() {
-        return wrapped.isRequestJson();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isRequestXml() {
-        return wrapped.isRequestXml();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addCookie(Cookie cookie) {
-        wrapped.addCookie(cookie);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unsetCookie(Cookie cookie) {
-        wrapped.unsetCookie(cookie);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void cleanup() {
-        wrapped.cleanup();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

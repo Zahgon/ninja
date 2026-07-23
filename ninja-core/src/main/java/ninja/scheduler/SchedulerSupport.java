@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.scheduler;
 
 import com.google.inject.AbstractModule;
@@ -32,17 +31,15 @@ import com.google.inject.spi.TypeListener;
  */
 public class SchedulerSupport {
 
-    /**
-     * Get the scheduler support module
-     */
     public static Module getModule() {
-        return new SchedulerSupport().constructModule();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private SchedulerSupport() {
     }
 
     private static class SchedulableListener implements TypeListener {
+
         private final Scheduler scheduler;
 
         private SchedulableListener(Scheduler scheduler) {
@@ -51,14 +48,12 @@ public class SchedulerSupport {
 
         @Override
         public <I> void hear(TypeLiteral<I> type, TypeEncounter<I> encounter) {
-            if (scheduler.hasScheduledMethod(type.getRawType())) {
-                // Add the listener
-                encounter.register(new ScheduleListener<I>(scheduler));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private static class ScheduleListener<I> implements InjectionListener<I> {
+
         private final Scheduler scheduler;
 
         private ScheduleListener(Scheduler scheduler) {
@@ -67,18 +62,16 @@ public class SchedulerSupport {
 
         @Override
         public void afterInjection(final I injectee) {
-            scheduler.schedule(injectee);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private Module constructModule() {
         return new AbstractModule() {
+
             @Override
             protected void configure() {
-                Scheduler scheduler = new Scheduler();
-                requestInjection(scheduler);
-                bindListener(Matchers.any(), new SchedulableListener(scheduler));
-                bind(Scheduler.class).toInstance(scheduler);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }

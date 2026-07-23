@@ -13,19 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.template;
 
 import java.io.IOException;
 import java.io.OutputStream;
-
 import ninja.Context;
 import ninja.Result;
 import ninja.utils.ResponseStreams;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -39,42 +35,21 @@ public class TemplateEngineJson implements TemplateEngine {
 
     @Inject
     public TemplateEngineJson(ObjectMapper objectMapper) {
-        
         this.objectMapper = objectMapper;
-        
     }
 
     @Override
     public void invoke(Context context, Result result) {
-
-        ResponseStreams responseStreams = context.finalizeHeaders(result);
-        
-        try (OutputStream outputStream  = responseStreams.getOutputStream()) {
-
-            Class<?> jsonView = result.getJsonView();
-            if (jsonView != null) {
-                objectMapper.writerWithView(jsonView).writeValue(outputStream, result.getRenderable());
-            } else {
-                objectMapper.writeValue(outputStream, result.getRenderable());
-            }
-
-            
-        } catch (IOException e) {
-
-            logger.error("Error while rendering json", e);
-        }
-        
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getContentType() {
-        return Result.APPLICATION_JSON;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSuffixOfTemplatingEngine() {
-        // intentionally returns null...
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

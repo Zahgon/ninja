@@ -13,23 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja;
 
 import java.nio.charset.Charset;
-
 import ninja.utils.NinjaConstant;
 import ninja.utils.NinjaProperties;
-
 import org.apache.commons.codec.binary.Base64;
-
 import com.google.inject.Inject;
 
 /**
  * A Ninja filter that implements HTTP BASIC Authentication.
  *
  * @author James Moger
- *
  */
 public class BasicAuthFilter implements Filter {
 
@@ -42,53 +37,15 @@ public class BasicAuthFilter implements Filter {
     protected final String realm;
 
     @Inject
-    public BasicAuthFilter(Ninja ninja,
-                           NinjaProperties ninjaProperties,
-                           UsernamePasswordValidator validator) {
+    public BasicAuthFilter(Ninja ninja, NinjaProperties ninjaProperties, UsernamePasswordValidator validator) {
         this.ninja = ninja;
         this.credentialsValidator = validator;
-        this.realm = ninjaProperties.getWithDefault(
-                NinjaConstant.applicationName, "Ninja");
+        this.realm = ninjaProperties.getWithDefault(NinjaConstant.applicationName, "Ninja");
         this.challenge = "Basic realm=\"" + realm + "\"";
     }
 
     @Override
     public Result filter(FilterChain chain, Context context) {
-
-        if (context.getSession() == null) {
-            // no session
-            return ninja.getUnauthorizedResult(context);
-
-        } else if (context.getSession().get(SecureFilter.USERNAME) == null) {
-            // no login, conditionally challenge
-            String header = context.getHeader("Authorization");
-
-            if (header != null && header.startsWith("Basic")) {
-                // Authorization: Basic BASE64PACKET
-                String packet = header.substring("Basic".length()).trim();
-                String credentials = new String(Base64.decodeBase64(packet),
-                        Charset.forName(NinjaConstant.UTF_8));
-
-                // credentials = username:password
-                final String[] values = credentials.split(":", 2);
-                final String username = values[0];
-                final String password = values[1];
-
-                if (credentialsValidator
-                        .validateCredentials(username, password)) {
-
-                    context.getSession().put(SecureFilter.USERNAME, username);
-
-                    return chain.next(context);
-                }
-            }
-
-            Result result = ninja.getUnauthorizedResult(context).addHeader(
-                    Result.WWW_AUTHENTICATE, challenge);
-            return result;
-
-        } else {
-            return chain.next(context);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

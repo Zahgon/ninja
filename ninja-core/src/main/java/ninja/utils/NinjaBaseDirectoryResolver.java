@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.utils;
 
 import com.google.inject.Inject;
@@ -28,21 +27,10 @@ public class NinjaBaseDirectoryResolver {
     @Inject
     public NinjaBaseDirectoryResolver(NinjaProperties ninjaProperties) {
         // custom base package for application modules (e.g. com.example.conf.Routes)
-        this.applicationModulesBasePackage
-                = Optional.ofNullable(ninjaProperties.get(
-                        NinjaConstant.APPLICATION_MODULES_BASE_PACKAGE));
+        this.applicationModulesBasePackage = Optional.ofNullable(ninjaProperties.get(NinjaConstant.APPLICATION_MODULES_BASE_PACKAGE));
     }
 
     public String resolveApplicationClassName(String classLocationAsDefinedByNinja) {
-        if (applicationModulesBasePackage.isPresent()) {
-            return new StringBuilder()
-                    .append(applicationModulesBasePackage.get())
-                    .append('.')
-                    .append(classLocationAsDefinedByNinja)
-                    .toString();
-        } else {
-            return classLocationAsDefinedByNinja;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

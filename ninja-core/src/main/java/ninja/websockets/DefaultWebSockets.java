@@ -13,28 +13,24 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.websockets;
 
 import ninja.Route;
 
 /**
  * Default implementation of WebSockets (which is of course disabled).
- * 
+ *
  * @author jjlauer
  */
 public class DefaultWebSockets implements WebSockets {
 
     @Override
     public boolean isEnabled() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void compileRoute(Route route) {
-        throw new IllegalStateException("WebSockets are not enabled." + 
-            " Unable to add websocket route to " + route.getUri() + "." + 
-            " Are you running in a websocket-enabled HTTP server?");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

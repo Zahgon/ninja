@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.diagnostics;
 
 import java.net.URI;
@@ -21,15 +20,18 @@ import java.util.List;
 
 /**
  * Represents a snippet of a source file (1 or more lines).
- * 
+ *
  * @author Joe Lauer (https://twitter.com/jjlauer)
  * @author Fizzed, Inc. (http://fizzed.com)
  */
 public class SourceSnippet {
-    
+
     private final URI sourceLocation;
+
     private final List<String> lines;
+
     private final int lineNumberFrom;
+
     private final int lineNumberTo;
 
     public SourceSnippet(URI sourceLocation, List<String> lines, int lineNumberFrom, int lineNumberTo) {
@@ -40,19 +42,18 @@ public class SourceSnippet {
     }
 
     public URI getSourceLocation() {
-        return sourceLocation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getLines() {
-        return lines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getLineNumberFrom() {
-        return lineNumberFrom;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getLineNumberTo() {
-        return lineNumberTo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

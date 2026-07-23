@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.diagnostics;
 
 import java.net.URI;
@@ -26,77 +25,75 @@ import ninja.Result;
  * Represents an application error/exception that includes extra
  * information in order to diagnose it. Knows how to render itself as the
  * renderable inside a <code>Result</code>.
- * 
+ *
  * @author Joe Lauer (https://twitter.com/jjlauer)
  * @author Fizzed, Inc. (http://fizzed.com)
  */
 public class DiagnosticError implements Renderable {
- 
+
     private final String title;
+
     private final Throwable throwable;
-    /** can either be from jar, classpath, or file */
+
+    /**
+     * can either be from jar, classpath, or file
+     */
     private final URI sourceLocation;
+
     private final List<String> sourceLines;
+
     private final int lineNumberOfSourceLines;
+
     private final int lineNumberOfError;
+
     // underlying result
     private final Result underlyingResult;
 
-    public DiagnosticError(String title,
-                            Throwable throwable,
-                            Result underlyingResult) {
+    public DiagnosticError(String title, Throwable throwable, Result underlyingResult) {
         // error with no source found
-        this (title, throwable, null, null, -1, -1, underlyingResult);
+        this(title, throwable, null, null, -1, -1, underlyingResult);
     }
-    
-    public DiagnosticError(String title,
-                            Throwable throwable,
-                            URI sourceLocation,
-                            List<String> sourceLines,
-                            int lineNumberOfSourceLines,
-                            int lineNumberOfError,
-                            Result underlyingResult) {
+
+    public DiagnosticError(String title, Throwable throwable, URI sourceLocation, List<String> sourceLines, int lineNumberOfSourceLines, int lineNumberOfError, Result underlyingResult) {
         this.throwable = throwable;
         this.title = title;
         this.sourceLocation = sourceLocation;
         this.sourceLines = sourceLines;
         this.lineNumberOfSourceLines = lineNumberOfSourceLines;
-        this.lineNumberOfError =  lineNumberOfError;
+        this.lineNumberOfError = lineNumberOfError;
         this.underlyingResult = underlyingResult;
     }
 
     public String getTitle() {
-        return title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Throwable getThrowable() {
-        return throwable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public URI getSourceLocation() {
-        return sourceLocation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getSourceLines() {
-        return sourceLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getLineNumberOfSourceLines() {
-        return lineNumberOfSourceLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getLineNumberOfError() {
-        return lineNumberOfError;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Result getUnderlyingResult() {
-        return underlyingResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void render(Context context, Result result) {
-        DiagnosticErrorRenderer
-            .tryToRender(context, result, this, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

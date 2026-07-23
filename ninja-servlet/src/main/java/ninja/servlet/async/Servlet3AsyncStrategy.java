@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.servlet.async;
 
 import javax.servlet.http.HttpServletRequest;
-
 import ninja.Context;
 import ninja.Result;
 import ninja.utils.ResultHandler;
@@ -26,28 +24,28 @@ import ninja.utils.ResultHandler;
  * @author James Roper
  */
 public class Servlet3AsyncStrategy implements AsyncStrategy {
+
     private final ResultHandler resultHandler;
+
     private final HttpServletRequest request;
 
-    public Servlet3AsyncStrategy(ResultHandler resultHandler,
-                                 HttpServletRequest request) {
+    public Servlet3AsyncStrategy(ResultHandler resultHandler, HttpServletRequest request) {
         this.resultHandler = resultHandler;
         this.request = request;
     }
 
     @Override
     public void handleAsync() {
-        request.startAsync();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Result controllerReturned() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void returnResultAsync(Result result, Context context) {
-        resultHandler.handleResult(result, context);
-        request.getAsyncContext().complete();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

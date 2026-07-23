@@ -13,15 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.migrations;
 
 import ninja.utils.ImplFromPropertiesFactory;
-
 import ninja.utils.NinjaProperties;
-
 import org.slf4j.Logger;
-
 import com.google.inject.Inject;
 import com.google.inject.Injector;
 import com.google.inject.Provider;
@@ -30,38 +26,31 @@ import ninja.utils.NinjaConstant;
 import org.slf4j.LoggerFactory;
 
 /**
- * A provider that determines which implementation to load as a MigrationEngine based on 
+ * A provider that determines which implementation to load as a MigrationEngine based on
  * the value of a configuration key in {@link NinjaProperties} (aka application.conf).
- * 
+ *
  * The configured implementation is only resolved when its actually used vs.
  * at application startup.
- * 
- * If this variable is set the instance for that class is 
+ *
+ * If this variable is set the instance for that class is
  * instantiated and used as MigrationEngine implementation.
- * 
+ *
  * If the variable is not set {@link MigrationEngineFlyway} is used by default.
  */
 @Singleton
 public class MigrationEngineProvider implements Provider<MigrationEngine> {
+
     static private final Logger logger = LoggerFactory.getLogger(MigrationEngineProvider.class);
-    
+
     private final ImplFromPropertiesFactory<MigrationEngine> factory;
-    
+
     @Inject
     public MigrationEngineProvider(Injector injector, NinjaProperties ninjaProperties) {
-        this.factory = new ImplFromPropertiesFactory<>(
-            injector,
-            ninjaProperties,
-            NinjaConstant.MIGRATION_ENGINE_IMPLEMENTATION,
-            MigrationEngine.class,
-            "ninja.migrations.flyway.MigrationEngineFlyway",
-            true,
-            logger);
+        this.factory = new ImplFromPropertiesFactory<>(injector, ninjaProperties, NinjaConstant.MIGRATION_ENGINE_IMPLEMENTATION, MigrationEngine.class, "ninja.migrations.flyway.MigrationEngineFlyway", true, logger);
     }
 
     @Override
     public MigrationEngine get() {
-        return factory.create();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-   
 }

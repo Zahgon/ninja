@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja;
 
 import com.google.inject.Provider;
@@ -22,8 +21,9 @@ import com.google.inject.Provider;
  * Implementation of the filter chain
  */
 class FilterChainImpl implements FilterChain {
-    
+
     private final Provider<? extends Filter> filterProvider;
+
     private final FilterChain next;
 
     FilterChainImpl(Provider<? extends Filter> filterProvider, FilterChain next) {
@@ -33,6 +33,6 @@ class FilterChainImpl implements FilterChain {
 
     @Override
     public Result next(Context context) {
-        return filterProvider.get().filter(next, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

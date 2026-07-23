@@ -13,40 +13,30 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.template;
 
 import java.util.List;
-
 import ninja.Router;
-
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-
 import freemarker.template.TemplateMethodModelEx;
 import freemarker.template.TemplateModel;
 import freemarker.template.TemplateModelException;
 
 @Singleton
-public class TemplateEngineFreemarkerReverseRouteMethod implements
-        TemplateMethodModelEx {
+public class TemplateEngineFreemarkerReverseRouteMethod implements TemplateMethodModelEx {
 
     final Router router;
+
     final TemplateEngineFreemarkerReverseRouteHelper templateEngineFreemarkerReverseRouteHelper;
 
     @Inject
-    public TemplateEngineFreemarkerReverseRouteMethod(
-            Router router,
-            TemplateEngineFreemarkerReverseRouteHelper templateEngineFreemarkerReverseRouteHelper) {
-        
+    public TemplateEngineFreemarkerReverseRouteMethod(Router router, TemplateEngineFreemarkerReverseRouteHelper templateEngineFreemarkerReverseRouteHelper) {
         this.router = router;
         this.templateEngineFreemarkerReverseRouteHelper = templateEngineFreemarkerReverseRouteHelper;
-
     }
 
     public TemplateModel exec(List args) throws TemplateModelException {
-
-       return templateEngineFreemarkerReverseRouteHelper.computeReverseRoute(args);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

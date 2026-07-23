@@ -13,54 +13,34 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.servlet;
 
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.Writer;
-
 import javax.servlet.http.HttpServletResponse;
-
 import ninja.utils.ResponseStreams;
 
 /**
  * Make sure to only write to either the OutputStream OR the Writer...
  *
  * @author rbauer
- *
  */
 public class ResponseStreamsServlet implements ResponseStreams {
 
     private HttpServletResponse httpServletResponse;
 
     public void init(HttpServletResponse httpServletResponse) {
-        this.httpServletResponse = httpServletResponse;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the output stream to write the response.
-     *
-     * Must not be used if getWriter has been called.
-     *
-     * @return The output stream
-     */
     @Override
     public OutputStream getOutputStream() throws IOException {
-        return httpServletResponse.getOutputStream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the writer to write the response.
-     *
-     * Must not be used if getOutputStream has been called.
-     *
-     * @return The writer
-     */
     @Override
     public Writer getWriter() throws IOException {
-        return httpServletResponse.getWriter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

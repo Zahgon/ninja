@@ -13,16 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.metrics;
 
 import org.aopalliance.intercept.MethodInterceptor;
 import org.aopalliance.intercept.MethodInvocation;
-
 import com.codahale.metrics.Meter;
 import com.codahale.metrics.MetricRegistry;
 import com.google.inject.Provider;
-
 
 public class MeteredInterceptor implements MethodInterceptor {
 
@@ -34,24 +31,6 @@ public class MeteredInterceptor implements MethodInterceptor {
 
     @Override
     public Object invoke(MethodInvocation invocation) throws Throwable {
-
-        String timerName = invocation.getMethod().getAnnotation(Metered.class).value();
-        if (timerName.isEmpty()) {
-            timerName = MetricRegistry.name(invocation.getThis().getClass().getSuperclass(), invocation.getMethod().getName());
-        }
-
-        Meter meter
-            = metricsServiceProvider
-                .get()
-                .getMetricRegistry()
-                .meter(timerName);
-        meter.mark();
-
-        try {
-            return invocation.proceed();
-        } finally {
-
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

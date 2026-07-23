@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.postoffice.common;
 
 import ninja.postoffice.Mail;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -25,11 +23,10 @@ import java.util.Map;
 
 /**
  * Simple implementation of Mail.
- * 
+ *
  * Does nothing special. In particular it does NOT validate any content.
- * 
+ *
  * @author rbauer
- * 
  */
 public class MailImpl implements Mail {
 
@@ -60,122 +57,105 @@ public class MailImpl implements Mail {
         ccs = new ArrayList<String>();
         bccs = new ArrayList<String>();
         replyTos = new ArrayList<String>();
-
     }
 
     @Override
     public void setSubject(String subject) {
-        this.subject = subject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFrom(String from) {
-        this.from = from;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addReplyTo(String... replyTos) {
-        for (String replyTo : replyTos) {
-            this.replyTos.add(replyTo);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setCharset(String charset) {
-        this.charset = charset;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addHeader(String key, String value) {
-        this.headers.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addCc(String... ccs) {
-        for (String ccRecipient : ccs) {
-            this.ccs.add(ccRecipient);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addBcc(String... bccs) {
-        for (String bccRecipient : bccs) {
-            this.bccs.add(bccRecipient);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addTo(String... tos) {
-        for (String to : tos) {
-            this.tos.add(to);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSubject() {
-        return subject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFrom() {
-        return from;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<String> getReplyTo() {
-        return replyTos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getCharset() {
-        return charset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> getHeaders() {
-        return headers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<String> getCcs() {
-        return ccs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<String> getBccs() {
-        return bccs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<String> getTos() {
-        return tos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBodyHtml(String bodyHtml) {
-        this.bodyHtml = bodyHtml;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getBodyHtml() {
-        return bodyHtml;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBodyText(String bodyText) {
-        this.bodyText = bodyText;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getBodyText() {
-        return this.bodyText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

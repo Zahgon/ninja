@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.websockets.jsr356;
 
 import javax.websocket.Endpoint;
@@ -24,11 +23,10 @@ public class Jsr356Handshake extends AbstractWebSocketHandshake {
     private Endpoint endpoint;
 
     public Endpoint getEndpoint() {
-        return endpoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEndpoint(Endpoint endpoint) {
-        this.endpoint = endpoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

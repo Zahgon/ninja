@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.standalone;
 
 import com.google.common.base.Preconditions;
@@ -33,20 +32,30 @@ import org.slf4j.LoggerFactory;
  * @param <T> The concrete console implementation
  */
 public abstract class AbstractConsole<T extends AbstractConsole> implements Console<T> {
+
     // allow logger to take on persona of concrete class
     final protected Logger logger = LoggerFactory.getLogger(this.getClass());
-    
+
     // can all be changed prior to configure()
     protected NinjaMode ninjaMode;
+
     protected Optional<String> externalConfigurationPath = Optional.empty();
+
     protected String name;
+
     // internal state
     protected boolean configured;
+
     protected boolean started;
-    protected NinjaPropertiesImpl ninjaProperties; // after configure()
-    protected OverlayedNinjaProperties overlayedNinjaProperties; // after configure()
-    
+
+    // after configure()
+    protected NinjaPropertiesImpl ninjaProperties;
+
+    // after configure()
+    protected OverlayedNinjaProperties overlayedNinjaProperties;
+
     protected Optional<Map<String, String>> overridePropertiesOpt = Optional.empty();
+
     protected Optional<com.google.inject.Module> overrideModuleOpt = Optional.empty();
 
     public AbstractConsole(String name) {
@@ -59,58 +68,27 @@ public abstract class AbstractConsole<T extends AbstractConsole> implements Cons
 
     @Override
     public final T configure() throws Exception {
-        checkNotConfigured();
-        
-        // create ninja properties & overlayed view
-        
-        NinjaPropertiesImpl.Builder builder = NinjaPropertiesImpl
-                .builder()
-                .withMode(this.ninjaMode);
-        externalConfigurationPath.ifPresent(e -> builder.externalConfiguration(e));
-        overridePropertiesOpt.ifPresent(o -> builder.overrideProperties(o));  
-        this.ninjaProperties = builder.build();
-        
-        this.overlayedNinjaProperties = new OverlayedNinjaProperties(this.ninjaProperties);
-        
-        this.doPreConfigure();
-        this.doConfigure();
-        
-        this.configured = true;
-        
-        this.doPostConfigure();
-        
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public final T start() throws Exception {
-        if (!this.configured) {
-            this.configure();
-        }
-        
-        this.doStart();
-        
-        this.started = true;
-        
-        this.logStarted();
-        
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final T shutdown() {
-        this.doShutdown();
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void doPreConfigure() throws Exception {
-        
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     protected void doPostConfigure() throws Exception {
-        
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     protected abstract void doConfigure() throws Exception;
 
     protected abstract void doStart() throws Exception;
@@ -118,94 +96,68 @@ public abstract class AbstractConsole<T extends AbstractConsole> implements Cons
     protected abstract void doShutdown();
 
     protected void logStarted() {
-        logger.info("-------------------------------------------------------");
-        logger.info("Ninja console application running...");
-        logger.info("-------------------------------------------------------");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     protected void checkNotConfigured() {
-        if (this.configured) {
-            throw new IllegalStateException(this.getClass().getCanonicalName() + ".configure() already called");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void checkConfigured() {
-        if (!this.configured) {
-            throw new IllegalStateException(this.getClass().getCanonicalName() + ".configure() not called yet");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void checkStarted() {
-        if (!this.started) {
-            throw new IllegalStateException(this.getClass().getCanonicalName() + ".start() not called yet");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // semi-builder pattern
     @Override
     public NinjaMode getNinjaMode() {
-        return ninjaMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T ninjaMode(NinjaMode ninjaMode) {
-        this.ninjaMode = ninjaMode;
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getExternalConfigurationPath() {
-        return this.externalConfigurationPath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T externalConfigurationPath(String externalConfigurationPath) {
-        Preconditions.checkNotNull(externalConfigurationPath);
-        this.externalConfigurationPath = Optional.of(externalConfigurationPath);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T name(String name) {
-        this.name = name;
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NinjaPropertiesImpl getNinjaProperties() {
-        // only available after configure()
-        checkConfigured();
-        return ninjaProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public T overrideModule(com.google.inject.Module overrideModule) {
-        Preconditions.checkNotNull(overrideModule);
-        this.overrideModuleOpt = Optional.of(overrideModule);
-        
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T overrideProperties(Map<String, String> overrideProperties) {
-        Preconditions.checkNotNull(overrideProperties);
-        this.overridePropertiesOpt = Optional.of(overrideProperties);
-
-        return (T) this;    
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Exception tryToUnwrapInjectorException(Exception exception) {
-        Throwable cause = exception.getCause();
-        if (cause != null && cause instanceof CreationException) {
-            return (CreationException) cause;
-        } else {
-            return exception;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

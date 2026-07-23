@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.params;
 
 import ninja.Context;
@@ -23,7 +22,9 @@ import ninja.params.ParamParsers.ArrayParamParser;
  * Argument extractor that parses the String[] argument into a X[]
  */
 public class ParsingArrayExtractor<X> implements ArgumentExtractor<X> {
+
     private final ArgumentExtractor<? extends String[]> wrapped;
+
     private final ArrayParamParser<?> parser;
 
     public ParsingArrayExtractor(ArgumentExtractor<? extends String[]> wrapped, ArrayParamParser<?> parser) {
@@ -33,17 +34,16 @@ public class ParsingArrayExtractor<X> implements ArgumentExtractor<X> {
 
     @Override
     public X extract(Context context) {
-        return (X) parser.parseParameter(wrapped.getFieldName(), wrapped.extract(context),
-                context.getValidation());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<X> getExtractedType() {
-        return (Class<X>) parser.getArrayType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFieldName() {
-        return wrapped.getFieldName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

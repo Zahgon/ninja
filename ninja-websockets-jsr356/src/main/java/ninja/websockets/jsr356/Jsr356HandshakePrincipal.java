@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.websockets.jsr356;
 
 import java.security.Principal;
@@ -24,55 +23,52 @@ import javax.websocket.Session;
  * JSR-356 has a design flaw where you have no method of getting any value (
  * attribute, original headers, etc.) across the endpoint config -> configurator
  * -> new instance -> onOpen flow.
- * 
+ *
  * An excellent discussion of the nuances/design flaw of JSR-356 with regards to
  * fetching the original HTTP request/response for the handshake.
- * 
+ *
  * https://stackoverflow.com/questions/17936440/accessing-httpsession-from-httpservletrequest-in-a-web-socket-serverendpoint
- * 
+ *
  * Since Ninja does not actually use the "Principal" for request handling and that
  * value is guaranteed to be passed correctly across the entire handshake process,
  * we'll hijack the use of it to store whatever data we need to pass along as
- * a websocket connection is established.  We'll then unwrap the data in 
+ * a websocket connection is established.  We'll then unwrap the data in
  * <code>Jsr356DelegatingEndpoint</code> before calling the user's endpoint.
- * 
  */
 public class Jsr356HandshakePrincipal implements Principal {
-    
-    private final Principal principal;                      // original principal
+
+    // original principal
+    private final Principal principal;
+
     private final Jsr356Handshake handshake;
-    
+
     public Jsr356HandshakePrincipal(Principal principal, Jsr356Handshake handshake) {
         this.principal = principal;
         this.handshake = handshake;
     }
 
     public Principal getPrincipal() {
-        return this.principal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Jsr356Handshake getHandshake() {
-        return handshake;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return "jsr356-handshake";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     static private Optional<Jsr356HandshakePrincipal> unwrap(Session session) {
         Principal userPrincipal = session.getUserPrincipal();
         if (userPrincipal != null && userPrincipal instanceof Jsr356HandshakePrincipal) {
-            return Optional.of((Jsr356HandshakePrincipal)userPrincipal);
+            return Optional.of((Jsr356HandshakePrincipal) userPrincipal);
         }
         return Optional.empty();
     }
-    
+
     static public Optional<Jsr356Handshake> unwrapHandshake(Session session) {
-        return unwrap(session)
-            .map(s -> s.getHandshake())
-            .filter(o -> o instanceof Jsr356Handshake)
-            .map(o -> (Jsr356Handshake)o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

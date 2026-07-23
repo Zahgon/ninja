@@ -13,21 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.metrics.influxdb;
 
 import java.util.concurrent.TimeUnit;
-
 import metrics_influxdb.InfluxdbReporter;
 import ninja.lifecycle.Dispose;
 import ninja.lifecycle.Start;
 import ninja.metrics.MetricsService;
 import ninja.utils.NinjaProperties;
 import ninja.utils.TimeUtil;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import com.codahale.metrics.MetricFilter;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -50,65 +46,18 @@ public class NinjaInfluxDB {
     private InfluxdbReporter reporter;
 
     @Inject
-    public NinjaInfluxDB(NinjaProperties ninjaProperties,
-                         MetricsService metricsService) {
+    public NinjaInfluxDB(NinjaProperties ninjaProperties, MetricsService metricsService) {
         this.ninjaProperties = ninjaProperties;
         this.metricsService = metricsService;
     }
 
     @Start(order = 90)
     public void start() {
-
-        if (ninjaProperties.getBooleanWithDefault("metrics.influxdb.enabled",
-                false)) {
-
-            final String hostname = metricsService.getHostname();
-            final String address = ninjaProperties
-                    .getOrDie("metrics.influxdb.address");
-            final int port = ninjaProperties.getIntegerWithDefault(
-                    "metrics.influxdb.port", 8086);
-            final String database = ninjaProperties
-                    .getOrDie("metrics.influxdb.database");
-            final String username = ninjaProperties
-                    .getOrDie("metrics.influxdb.username");
-            final String password = ninjaProperties
-                    .getOrDie("metrics.influxdb.password");
-            final String period = ninjaProperties.getWithDefault(
-                    "metrics.influxdb.period", "60s");
-            final int delay = TimeUtil.parseDuration(period);
-
-            try {
-
-                final InfluxdbHttp influxdbHttp = new InfluxdbHttp(address, port, database,
-                        username, password);
-                final InfluxdbReporter reporter = InfluxdbReporter
-                        .forRegistry(metricsService.getMetricRegistry())
-                        .prefixedWith(hostname)
-                        .convertRatesTo(TimeUnit.SECONDS)
-                        .convertDurationsTo(TimeUnit.MILLISECONDS)
-                        .filter(MetricFilter.ALL).build(influxdbHttp);
-
-                reporter.start(delay, TimeUnit.SECONDS);
-
-                log.info(
-                        "Started InfluxDB Metrics reporter for '{}', updating every {}",
-                        hostname, period);
-
-            } catch (Exception e) {
-                log.error("Failed to start InfluxDB reporter!", e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Dispose(order = 10)
     public void stop() {
-
-        if (reporter != null) {
-
-            reporter.stop();
-
-            log.debug("Stopped InfluxDB Metrics reporter");
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

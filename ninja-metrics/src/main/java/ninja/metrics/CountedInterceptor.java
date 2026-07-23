@@ -13,19 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.metrics;
 
 import org.aopalliance.intercept.MethodInterceptor;
 import org.aopalliance.intercept.MethodInvocation;
-
 import com.codahale.metrics.Counter;
 import com.codahale.metrics.MetricRegistry;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 
 /**
- *
  * @author James Moger
  */
 public class CountedInterceptor implements MethodInterceptor {
@@ -39,27 +36,6 @@ public class CountedInterceptor implements MethodInterceptor {
 
     @Override
     public Object invoke(MethodInvocation invocation) throws Throwable {
-
-        Counted counted = invocation.getMethod().getAnnotation(Counted.class);
-        String counterName = counted.value();
-
-        if (counterName.isEmpty()) {
-            counterName = MetricRegistry.name(invocation.getThis().getClass()
-                    .getSuperclass(), invocation.getMethod().getName());
-        }
-
-        Counter counter = metricsServiceProvider.get().getMetricRegistry()
-                .counter(counterName);
-
-        counter.inc();
-
-        try {
-            return invocation.proceed();
-        } finally {
-            if (counted.active()) {
-                counter.dec();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

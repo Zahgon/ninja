@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.utils;
 
 import com.google.inject.Singleton;
@@ -27,7 +26,7 @@ import org.apache.commons.lang.StringUtils;
  * of them.  Does not modify NinjaProperties in any way.  Simply adds an overlay
  * of other possible sources of the same property and helps get the value according
  * to an order of precedence:
- * 
+ *
  * <ul>
  *  <li>currentValue</li>
  *  <li>systemProperty</li>
@@ -37,95 +36,38 @@ import org.apache.commons.lang.StringUtils;
  */
 @Singleton
 public class OverlayedNinjaProperties {
-    
+
     final private NinjaProperties ninjaProperties;
 
     @Inject
     public OverlayedNinjaProperties(NinjaProperties ninjaProperties) {
         this.ninjaProperties = ninjaProperties;
     }
-    
-    public String get(String key, String currentValue, String defaultValue) {
-        // conf/application.conf OR fallback to default value
-        String value = ninjaProperties.getWithDefault(key, defaultValue);
-        
-        // override with system property
-        value = System.getProperty(key, value);
-        
-        // override with current value
-        if (StringUtils.isNotEmpty(currentValue)) {
-            value = currentValue;
-        }
-        
-        return value;
-    }
-    
-    public Boolean getBoolean(String key, Boolean currentValue, Boolean defaultValue) {
-        String value = get(key, safeToString(currentValue), safeToString(defaultValue));
-            
-        if (StringUtils.isEmpty(value)) {
-            return null;
-        }
 
-        if ("true".equalsIgnoreCase(value)) {
-            return Boolean.TRUE;
-        } else if ("false".equalsIgnoreCase(value)) {
-            return Boolean.FALSE;
-        } else {
-            throw new IllegalArgumentException("Unable to convert property '" + key + "' with value '" + value + "' to a Boolean");
-        }
+    public String get(String key, String currentValue, String defaultValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
+    public Boolean getBoolean(String key, Boolean currentValue, Boolean defaultValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     public Integer getInteger(String key, Integer currentValue, Integer defaultValue) {
-        String value = null;
-        try {
-            value = get(key, safeToString(currentValue), safeToString(defaultValue));
-            
-            if (StringUtils.isEmpty(value)) {
-                return null;
-            }
-            
-            return Integer.valueOf(value);
-        } catch (Exception e) {
-            throw new IllegalArgumentException("Unable to convert property '" + key + "' with value '" + value + "' to an Integer", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public Long getLong(String key, Long currentValue, Long defaultValue) {
-        String value = null;
-        try {
-            value = get(key, safeToString(currentValue), safeToString(defaultValue));
-            
-            if (StringUtils.isEmpty(value)) {
-                return null;
-            }
-            
-            return Long.valueOf(value);
-        } catch (Exception e) {
-            throw new IllegalArgumentException("Unable to convert property '" + key + "' with value '" + value + "' to a Long", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public URI getURI(String key, URI currentValue, URI defaultValue) {
-        String value = null;
-        try {
-            value = get(key, safeToString(currentValue), safeToString(defaultValue));
-            
-            if (StringUtils.isEmpty(value)) {
-                return null;
-            }
-            
-            return new URI(value);
-        } catch (Exception e) {
-            throw new IllegalArgumentException("Unable to convert property '" + key + "' with value '" + value + "' to a URI", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private String safeToString(Object value) {
         if (value == null) {
             return null;
         }
         return value.toString();
     }
-    
 }

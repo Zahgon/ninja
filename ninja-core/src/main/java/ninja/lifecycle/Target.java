@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.lifecycle;
 
 import java.lang.reflect.Method;
@@ -24,8 +23,11 @@ import java.lang.reflect.Method;
  * @author James Roper
  */
 class Target implements Comparable<Target> {
+
     private final Method startMethod;
+
     private final Object target;
+
     private final int order;
 
     Target(Method startMethod, Object target, int order) {
@@ -35,19 +37,19 @@ class Target implements Comparable<Target> {
     }
 
     public Method getStartMethod() {
-        return startMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getTarget() {
-        return target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getOrder() {
-        return order;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compareTo(Target o) {
-        return order - o.getOrder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

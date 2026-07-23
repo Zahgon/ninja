@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.websockets;
 
 import ninja.Context;
@@ -22,24 +21,23 @@ import ninja.params.ArgumentExtractor;
 /**
  * Extracts a WebSocketHandshake stored in the Context as an attribute.  Allows
  * you to simply request it as a parameter in a controller method :-).
- * 
+ *
  * @author jjlauer
  */
 public class WebSocketHandshakeExtractor implements ArgumentExtractor<WebSocketHandshake> {
-    
+
     @Override
     public WebSocketHandshake extract(Context context) {
-        return context.getAttribute(WebSocketUtils.ATTRIBUTE_HANDSHAKE, WebSocketHandshake.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<WebSocketHandshake> getExtractedType() {
-        return WebSocketHandshake.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFieldName() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

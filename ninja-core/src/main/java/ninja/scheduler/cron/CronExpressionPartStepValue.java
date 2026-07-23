@@ -33,22 +33,11 @@ class CronExpressionPartStepValue implements CronExpressionPart {
 
     @Override
     public boolean isNotCompliant(final int value) {
-        return stepValue == -1 || value % stepValue == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void assertViolation(final int allowedMinStepValue,
-                                final int allowedMaxStepValue,
-                                final int allowedMinValue,
-                                final int allowedMaxValue) {
-        if (stepValue != -1) {
-            if (!(stepValue >= allowedMinStepValue && stepValue <= allowedMaxStepValue)) {
-                throw new BadCronExpressionException(
-                        "Step value '%s' is invalid. It must be between '%s..%s'.",
-                        stepValue,
-                        allowedMaxStepValue,
-                        allowedMinStepValue);
-            }
-        }
+    public void assertViolation(final int allowedMinStepValue, final int allowedMaxStepValue, final int allowedMinValue, final int allowedMaxValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

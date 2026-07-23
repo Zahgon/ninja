@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.utils;
 
 import com.fasterxml.jackson.dataformat.xml.JacksonXmlModule;
@@ -25,24 +24,10 @@ import com.google.inject.Provider;
  * This provider makes it simple to configure the XmlMapper in one place
  * for all places where it is used.
  */
-public class XmlMapperProvider implements Provider<XmlMapper>{
+public class XmlMapperProvider implements Provider<XmlMapper> {
 
     @Override
     public XmlMapper get() {
-        
-        JacksonXmlModule module = new JacksonXmlModule();
-        // Check out: https://github.com/FasterXML/jackson-dataformat-xml
-        // setDefaultUseWrapper produces more similar output to
-        // the Json output. You can change that with annotations in your
-        // models.
-        module.setDefaultUseWrapper(false);
-        
-        XmlMapper xmlMapper = new XmlMapper(module);
-        xmlMapper.registerModule(new AfterburnerModule());
-
-        
-        return xmlMapper;
-        
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

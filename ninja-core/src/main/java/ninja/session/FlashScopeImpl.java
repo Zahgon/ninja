@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.session;
 
 import java.io.UnsupportedEncodingException;
@@ -32,173 +31,112 @@ import com.google.inject.Inject;
  * Default FlashScope implementation.
  */
 public class FlashScopeImpl implements FlashScope {
+
     static private Logger log = LoggerFactory.getLogger(FlashScopeImpl.class);
-    
-    private final Map<String,String> currentFlashCookieData = new HashMap<>();
-    private final Map<String,String> outgoingFlashCookieData = new HashMap<>();
+
+    private final Map<String, String> currentFlashCookieData = new HashMap<>();
+
+    private final Map<String, String> outgoingFlashCookieData = new HashMap<>();
+
     private final String applicationCookiePrefix;
 
     @Inject
     public FlashScopeImpl(NinjaProperties ninjaProperties) {
-        this.applicationCookiePrefix = ninjaProperties
-            .getOrDie(NinjaConstant.applicationCookiePrefix);
+        this.applicationCookiePrefix = ninjaProperties.getOrDie(NinjaConstant.applicationCookiePrefix);
     }
 
     @Override
     public void init(Context context) {
-        // get flash cookie:
-        Cookie flashCookie = context.getCookie(applicationCookiePrefix
-                + ninja.utils.NinjaConstant.FLASH_SUFFIX);
-
-        if (flashCookie != null) {
-            try {
-                
-                CookieDataCodec.decode(currentFlashCookieData, flashCookie.getValue());
-
-            } catch (UnsupportedEncodingException e) {
-                log.error("Encoding exception - this must not happen", e); 
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("UseSpecificCatch")
     public void save(Context context) {
-
-        if (outgoingFlashCookieData.isEmpty()) {
-            // only need to buid a cookie (to empty its contents) if one currently exists
-            if (context.hasCookie(applicationCookiePrefix
-                    + ninja.utils.NinjaConstant.FLASH_SUFFIX)) {
-
-                // build empty flash cookie
-                Cookie.Builder cookie = Cookie.builder(applicationCookiePrefix
-                    + NinjaConstant.FLASH_SUFFIX, "");
-                cookie.setPath(context.getContextPath() + "/");
-                cookie.setSecure(false);
-                cookie.setMaxAge(0);
-
-                context.addCookie(cookie.build());
-            }
-        } else {
-            // build a cookie with this flash data
-            try {
-                String flashData = CookieDataCodec.encode(outgoingFlashCookieData);
-
-                Cookie.Builder cookie = Cookie.builder(applicationCookiePrefix
-                        + ninja.utils.NinjaConstant.FLASH_SUFFIX, flashData);
-                cookie.setPath(context.getContextPath() + "/");
-                cookie.setSecure(false);
-                // "-1" does not set "Expires" for that cookie
-                // => Cookie will live as long as the browser is open theoretically
-                cookie.setMaxAge(-1);
-
-                context.addCookie(cookie.build());
-            } catch (Exception e) {
-                log.error("Encoding exception - this must not happen", e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void validateKey(String key) {
         if (key == null) {
-            throw new IllegalArgumentException(
-                "Flash key may not be null");
+            throw new IllegalArgumentException("Flash key may not be null");
         }
         if (key.contains(":")) {
-            throw new IllegalArgumentException(
-                "Flash key may not contain character ':'");
+            throw new IllegalArgumentException("Flash key may not contain character ':'");
         }
     }
-    
+
     @Override
     public void now(String key, String value) {
-        this.validateKey(key);
-        currentFlashCookieData.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public String get(String key) {
-        this.validateKey(key);
-        return currentFlashCookieData.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean remove(String key) {
-        this.validateKey(key);
-        this.outgoingFlashCookieData.remove(key);
-        return currentFlashCookieData.remove(key) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public boolean contains(String key) {
-        this.validateKey(key);
-        return currentFlashCookieData.containsKey(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void put(String key, String value) {
-        this.validateKey(key);
-        currentFlashCookieData.put(key, value);
-        outgoingFlashCookieData.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void put(String key, Object value) {
-        this.validateKey(key);
-        if (value == null) {
-            put(key, (String) null);
-        }
-        put(key, value + "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void error(String value) {
-        put("error", value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void success(String value) {
-        put("success", value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void discard(String key) {
-        this.validateKey(key);
-        outgoingFlashCookieData.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void discard() {
-        outgoingFlashCookieData.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void keep(String key) {
-        this.validateKey(key);
-        if (currentFlashCookieData.containsKey(key)) {
-            outgoingFlashCookieData.put(key, currentFlashCookieData.get(key));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void keep() {
-        outgoingFlashCookieData.putAll(currentFlashCookieData);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clearCurrentFlashCookieData() {
-        currentFlashCookieData.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Map<String,String> getCurrentFlashCookieData() {
-        return currentFlashCookieData;
+    public Map<String, String> getCurrentFlashCookieData() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Map<String,String> getOutgoingFlashCookieData() {
-        return outgoingFlashCookieData;
+    public Map<String, String> getOutgoingFlashCookieData() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

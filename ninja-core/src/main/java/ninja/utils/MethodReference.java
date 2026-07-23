@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.utils;
 
 import java.lang.reflect.Method;
@@ -24,51 +23,35 @@ import java.util.Objects;
  * reverse route lookups.
  */
 public class MethodReference {
-    
+
     private final Class declaringClass;
+
     private final String methodName;
 
     public MethodReference(Class declaringClass, String methodName) {
         this.declaringClass = declaringClass;
         this.methodName = methodName;
     }
-    
+
     public MethodReference(Method method) {
         this(method.getDeclaringClass(), method.getName());
     }
 
     public Class getDeclaringClass() {
-        return declaringClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMethodName() {
-        return methodName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 3;
-        hash = 83 * hash + Objects.hashCode(this.declaringClass);
-        hash = 83 * hash + Objects.hashCode(this.methodName);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final MethodReference other = (MethodReference) obj;
-        if (!Objects.equals(this.methodName, other.methodName)) {
-            return false;
-        }
-        return Objects.equals(this.declaringClass, other.declaringClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

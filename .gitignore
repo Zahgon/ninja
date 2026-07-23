@@ -22,3 +22,8 @@ ninja-demo-application/src/main/java/ninjaModuleDemo
 #maven-shade-plugin auto-generated files
 dependency-reduced-pom.xml
 
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

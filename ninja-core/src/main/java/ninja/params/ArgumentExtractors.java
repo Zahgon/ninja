@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.params;
 
 import java.io.File;
@@ -21,13 +20,11 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-
 import ninja.Context;
 import ninja.session.FlashScope;
 import ninja.session.Session;
 import ninja.uploads.FileItem;
 import ninja.validation.Validation;
-
 import com.google.common.collect.ImmutableMap;
 import com.google.inject.Inject;
 import ninja.websockets.WebSocketHandshake;
@@ -40,88 +37,86 @@ import ninja.websockets.WebSocketHandshakeExtractor;
  */
 public class ArgumentExtractors {
 
-    private static final Map<Class<?>, ArgumentExtractor<?>> STATIC_EXTRACTORS =
-        ImmutableMap.<Class<?>, ArgumentExtractor<?>>builder()
-                .put(Context.class, new ContextExtractor())
-                .put(Validation.class, new ValidationExtractor())
-                .put(Session.class, new SessionExtractor())
-                .put(FlashScope.class, new FlashExtractor())
-                .put(WebSocketHandshake.class, new WebSocketHandshakeExtractor())
-                .build();
+    private static final Map<Class<?>, ArgumentExtractor<?>> STATIC_EXTRACTORS = ImmutableMap.<Class<?>, ArgumentExtractor<?>>builder().put(Context.class, new ContextExtractor()).put(Validation.class, new ValidationExtractor()).put(Session.class, new SessionExtractor()).put(FlashScope.class, new FlashExtractor()).put(WebSocketHandshake.class, new WebSocketHandshakeExtractor()).build();
 
     public static ArgumentExtractor<?> getExtractorForType(Class<?> type) {
-        return STATIC_EXTRACTORS.get(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class ContextExtractor implements ArgumentExtractor<Context> {
+
         @Override
         public Context extract(Context context) {
-            return context;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<Context> getExtractedType() {
-            return Context.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class ValidationExtractor implements ArgumentExtractor<Validation> {
+
         @Override
         public Validation extract(Context context) {
-            return context.getValidation();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<Validation> getExtractedType() {
-            return Validation.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class SessionExtractor implements ArgumentExtractor<Session> {
+
         @Override
         public Session extract(Context context) {
-            return context.getSession();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<Session> getExtractedType() {
-            return Session.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class FlashExtractor implements ArgumentExtractor<FlashScope> {
+
         @Override
         public FlashScope extract(Context context) {
-            return context.getFlashScope();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<FlashScope> getExtractedType() {
-            return FlashScope.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class PathParamExtractor implements ArgumentExtractor<String> {
+
         private final String key;
 
         public PathParamExtractor(PathParam pathParam) {
@@ -130,21 +125,22 @@ public class ArgumentExtractors {
 
         @Override
         public String extract(Context context) {
-            return context.getPathParameter(key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<String> getExtractedType() {
-            return String.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class ParamExtractor implements ArgumentExtractor<String> {
+
         private final String key;
 
         public ParamExtractor(Param param) {
@@ -153,21 +149,22 @@ public class ArgumentExtractors {
 
         @Override
         public String extract(Context context) {
-            return context.getParameter(key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<String> getExtractedType() {
-            return String.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class ParamsExtractor implements ArgumentExtractor<String[]> {
+
         private final String key;
 
         public ParamsExtractor(Params param) {
@@ -176,25 +173,22 @@ public class ArgumentExtractors {
 
         @Override
         public String[] extract(Context context) {
-            List<String> values = context.getParameterValues(key);
-            if (values == null || values.isEmpty()) {
-                return null;
-            }
-            return values.toArray(new String[values.size()]);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<String[]> getExtractedType() {
-            return String[].class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class FileItemParamExtractor implements ArgumentExtractor<FileItem> {
+
         private final String key;
 
         public FileItemParamExtractor(Param param) {
@@ -203,21 +197,22 @@ public class ArgumentExtractors {
 
         @Override
         public FileItem extract(Context context) {
-            return context.getParameterAsFileItem(key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<FileItem> getExtractedType() {
-            return FileItem.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class FileItemParamsExtractor implements ArgumentExtractor<FileItem[]> {
+
         private final String key;
 
         public FileItemParamsExtractor(Params param) {
@@ -226,25 +221,22 @@ public class ArgumentExtractors {
 
         @Override
         public FileItem[] extract(Context context) {
-            List<FileItem> values = new ArrayList<FileItem>();
-            for (FileItem fileItem : context.getParameterAsFileItems(key)) {
-                values.add(fileItem);
-            }
-            return values.toArray(new FileItem[values.size()]);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<FileItem[]> getExtractedType() {
-            return FileItem[].class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class FileParamExtractor implements ArgumentExtractor<File> {
+
         private final String key;
 
         public FileParamExtractor(Param param) {
@@ -253,21 +245,22 @@ public class ArgumentExtractors {
 
         @Override
         public File extract(Context context) {
-            return context.getParameterAsFileItem(key).getFile();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<File> getExtractedType() {
-            return File.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class FileParamsExtractor implements ArgumentExtractor<File[]> {
+
         private final String key;
 
         public FileParamsExtractor(Params param) {
@@ -276,25 +269,22 @@ public class ArgumentExtractors {
 
         @Override
         public File[] extract(Context context) {
-            List<File> values = new ArrayList<File>();
-            for (FileItem fileItem : context.getParameterAsFileItems(key)) {
-                values.add(fileItem.getFile());
-            }
-            return values.toArray(new File[values.size()]);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<File[]> getExtractedType() {
-            return File[].class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class InputStreamParamExtractor implements ArgumentExtractor<InputStream> {
+
         private final String key;
 
         public InputStreamParamExtractor(Param param) {
@@ -303,21 +293,22 @@ public class ArgumentExtractors {
 
         @Override
         public InputStream extract(Context context) {
-            return context.getParameterAsFileItem(key).getInputStream();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<InputStream> getExtractedType() {
-            return InputStream.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class InputStreamParamsExtractor implements ArgumentExtractor<InputStream[]> {
+
         private final String key;
 
         public InputStreamParamsExtractor(Params param) {
@@ -326,25 +317,22 @@ public class ArgumentExtractors {
 
         @Override
         public InputStream[] extract(Context context) {
-            List<InputStream> values = new ArrayList<InputStream>();
-            for (FileItem fileItem : context.getParameterAsFileItems(key)) {
-                values.add(fileItem.getInputStream());
-            }
-            return values.toArray(new InputStream[values.size()]);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<InputStream[]> getExtractedType() {
-            return InputStream[].class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class HeaderExtractor implements ArgumentExtractor<String> {
+
         private final String key;
 
         public HeaderExtractor(Header header) {
@@ -353,21 +341,22 @@ public class ArgumentExtractors {
 
         @Override
         public String extract(Context context) {
-            return context.getHeader(key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<String> getExtractedType() {
-            return String.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class HeadersExtractor implements ArgumentExtractor<String[]> {
+
         private final String key;
 
         public HeadersExtractor(Headers headers) {
@@ -376,25 +365,22 @@ public class ArgumentExtractors {
 
         @Override
         public String[] extract(Context context) {
-            List<String> values = context.getHeaders(key);
-            if (values == null || values.isEmpty()) {
-                return null;
-            }
-            return values.toArray(new String[values.size()]);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<String[]> getExtractedType() {
-            return String[].class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class SessionParamExtractor implements ArgumentExtractor<String> {
+
         private final String key;
 
         public SessionParamExtractor(SessionParam sessionParam) {
@@ -403,22 +389,24 @@ public class ArgumentExtractors {
 
         @Override
         public String extract(Context context) {
-            return context.getSession().get(key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<String> getExtractedType() {
-            return String.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class AttributeExtractor implements ArgumentExtractor<Object> {
+
         private final String key;
+
         private final Class<?> attributeType;
 
         @Inject
@@ -429,22 +417,23 @@ public class ArgumentExtractors {
 
         @Override
         public Object extract(Context context) {
-            return context.getAttribute(key, attributeType);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @SuppressWarnings({ "rawtypes", "unchecked" })
         public Class getExtractedType() {
-            return attributeType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class BodyAsExtractor<T> implements ArgumentExtractor<T> {
+
         private final Class<T> bodyType;
 
         public BodyAsExtractor(Class<T> bodyType) {
@@ -453,17 +442,17 @@ public class ArgumentExtractors {
 
         @Override
         public T extract(Context context) {
-            return context.parseBody(bodyType);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<T> getExtractedType() {
-            return bodyType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFieldName() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

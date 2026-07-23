@@ -13,19 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.lifecycle;
-
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import com.google.common.collect.Lists;
 import com.google.inject.Singleton;
 
@@ -36,72 +32,36 @@ import com.google.inject.Singleton;
  */
 @Singleton
 class LifecycleRegister {
+
     private static final Logger log = LoggerFactory.getLogger(LifecycleRegister.class);
+
     private final List<Target> startables = Collections.synchronizedList(new ArrayList<Target>());
+
     private final List<Target> disposables = Collections.synchronizedList(new ArrayList<Target>());
+
     private final AtomicBoolean started = new AtomicBoolean(false);
 
     public void start() {
-        if (started.get()) {
-            throw new FailedStartException("Ninja service is already started!");
-        }
-        List<Target> toStart = new ArrayList<Target>(this.startables);
-        started.set(true);
-        startables.clear();
-        // Sort the beans to start
-        Collections.sort(toStart);
-        // Start them
-        for (Target target : toStart) {
-            invokeTarget(target);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void stop() {
-        if (!started.get()) {
-            throw new FailedDisposeException("Ninja service is not started!");
-        }
-        List<Target> toDispose = new ArrayList<Target>(this.disposables);
-        started.set(false);
-        disposables.clear();
-        // Sort the beans to dispose
-        Collections.sort(toDispose);
-        for (Target target : Lists.reverse(toDispose)) {
-            try {
-                invokeTarget(target);
-            } catch (Exception e) {
-                log.warn("Error stopping service", e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isStarted() {
-        return started.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void registerStartable(Target target) {
-        if (started.get()) {
-            log.warn("Startable instantiated after the application has been started: " + target.getTarget().toString());
-            invokeTarget(target);
-        } else {
-            startables.add(target);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void registerDisposable(Target target) {
-        disposables.add(target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void invokeTarget(Target target) {
-        try {
-            target.getStartMethod().invoke(target.getTarget());
-        } catch (IllegalAccessException e) {
-            throw new FailedStartException(e);
-        } catch (InvocationTargetException e) {
-            if (e.getCause() instanceof FailedStartException) {
-                throw (FailedStartException) e.getCause();
-            } else {
-                throw new FailedStartException(e.getCause());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

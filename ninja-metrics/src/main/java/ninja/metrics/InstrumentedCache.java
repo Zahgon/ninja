@@ -13,13 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.metrics;
 
 import java.util.Map;
-
 import ninja.cache.Cache;
-
 import com.codahale.metrics.Counter;
 import com.codahale.metrics.MetricRegistry;
 
@@ -27,7 +24,6 @@ import com.codahale.metrics.MetricRegistry;
  * Instruments the configured Ninja Cache instance for Metrics collection.
  *
  * @author James Moger
- *
  */
 public class InstrumentedCache implements Cache {
 
@@ -47,7 +43,6 @@ public class InstrumentedCache implements Cache {
 
     private void init() {
         MetricRegistry registry = metricsService.getMetricRegistry();
-
         hitCounter = registry.counter("ninja.cache.hits");
         missCounter = registry.counter("ninja.cache.miss");
     }
@@ -55,92 +50,78 @@ public class InstrumentedCache implements Cache {
     @Override
     @Timed("ninja.cache.add")
     public void add(String key, Object value, int expiration) {
-        underlyingCache.add(key, value, expiration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Timed("ninja.cache.safeAdd")
     public boolean safeAdd(String key, Object value, int expiration) {
-        return underlyingCache.safeAdd(key, value, expiration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Timed("ninja.cache.set")
     public void set(String key, Object value, int expiration) {
-        underlyingCache.set(key, value, expiration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Timed("ninja.cache.safeSet")
     public boolean safeSet(String key, Object value, int expiration) {
-        return underlyingCache.safeSet(key, value, expiration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Timed("ninja.cache.replace")
     public void replace(String key, Object value, int expiration) {
-        underlyingCache.replace(key, value, expiration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Timed("ninja.cache.safeReplace")
     public boolean safeReplace(String key, Object value, int expiration) {
-        return underlyingCache.safeReplace(key, value, expiration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Timed("ninja.cache.get")
     public Object get(String key) {
-        Object result = underlyingCache.get(key);
-        if (result == null) {
-            missCounter.inc();
-        } else {
-            hitCounter.inc();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Timed("ninja.cache.getMany")
     public Map<String, Object> get(String[] keys) {
-        Map<String, Object> result = underlyingCache.get(keys);
-        if (result == null || result.isEmpty()) {
-            missCounter.inc(keys.length);
-        } else {
-            hitCounter.inc(result.size());
-            missCounter.inc(keys.length - result.size());
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Timed("ninja.cache.incr")
     public long incr(String key, int by) {
-        return underlyingCache.incr(key, by);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Timed("ninja.cache.decr")
     public long decr(String key, int by) {
-        return underlyingCache.decr(key, by);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Timed("ninja.cache.clear")
     public void clear() {
-        underlyingCache.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Timed("ninja.cache.delete")
     public void delete(String key) {
-        underlyingCache.delete(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Timed("ninja.cache.safeDelete")
     public boolean safeDelete(String key) {
-        return underlyingCache.safeDelete(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

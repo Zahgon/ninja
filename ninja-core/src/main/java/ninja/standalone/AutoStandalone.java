@@ -13,25 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.standalone;
 
 /**
  * Automatically finds a standalone to start a Ninja app. Order of preference
  * for which standalone is used taps uses the rules established in
  * ninja.standalone.StandaloneHelper.
- * 
+ *
  * @see StandaloneHelper#resolveStandaloneClass()
  */
 public class AutoStandalone {
-    
+
     static public void main(String[] args) throws Exception {
-        // either returns class or throws exception
-        Class<? extends Standalone> standaloneClass
-            = StandaloneHelper.resolveStandaloneClass();
-        
-        // instantiate and run it!
-        StandaloneHelper.create(standaloneClass).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

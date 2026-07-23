@@ -13,16 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.utils;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 
 public class LoggerProvider implements Provider<Logger> {
+
     private final Logger applicationWideLogger;
 
     @Inject
@@ -31,6 +30,6 @@ public class LoggerProvider implements Provider<Logger> {
     }
 
     public Logger get() {
-        return applicationWideLogger;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

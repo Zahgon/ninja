@@ -13,15 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.migrations.flyway;
 
 import com.google.inject.Provider;
 import ninja.utils.NinjaConstant;
 import ninja.utils.NinjaProperties;
-
 import org.flywaydb.core.Flyway;
-
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import ninja.migrations.MigrationEngine;
@@ -31,44 +28,17 @@ import org.flywaydb.core.api.configuration.FluentConfiguration;
 public class MigrationEngineFlyway implements MigrationEngine {
 
     private final NinjaProperties ninjaProperties;
+
     private final Provider<FluentConfiguration> fluentConfigurationProvider;
 
     @Inject
-    public MigrationEngineFlyway(NinjaProperties ninjaProperties,
-                                 Provider<FluentConfiguration> fluentConfigurationProvider) {
+    public MigrationEngineFlyway(NinjaProperties ninjaProperties, Provider<FluentConfiguration> fluentConfigurationProvider) {
         this.ninjaProperties = ninjaProperties;
         this.fluentConfigurationProvider = fluentConfigurationProvider;
     }
-    
+
     @Override
-    public void migrate() {  
-        // Get the connection credentials from application.conf
-        String connectionUrl = ninjaProperties.getOrDie(NinjaConstant.DB_CONNECTION_URL);
-        String connectionUsername = ninjaProperties.getOrDie(NinjaConstant.DB_CONNECTION_USERNAME);
-        String connectionPassword = ninjaProperties.getOrDie(NinjaConstant.DB_CONNECTION_PASSWORD);
-        String locations = ninjaProperties.get(NinjaConstant.NINJA_MIGRATION_LOCATIONS);
-        String schemas = ninjaProperties.get(NinjaConstant.NINJA_MIGRATION_SCHEMAS);
-
-        // We migrate automatically => if you do not want that (eg in production)
-        // set ninja.migration.run=false in application.conf
-        FluentConfiguration fluentConfiguration = fluentConfigurationProvider.get();
-        if (schemas != null) {
-            fluentConfiguration.schemas(schemas);
-        }
-        if (locations != null) {
-            fluentConfiguration.locations(locations);
-        }
-
-        Flyway flyway = fluentConfiguration.dataSource(connectionUrl, connectionUsername, connectionPassword).load();
-
-        // In testmode we are cleaning the database so that subsequent testcases
-        // get a fresh database.
-        if (ninjaProperties.getBooleanWithDefault(NinjaConstant.NINJA_MIGRATION_DROP_SCHEMA,
-                ninjaProperties.isTest())) {
-            flyway.clean();
-        }
-
-        flyway.migrate();
+    public void migrate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

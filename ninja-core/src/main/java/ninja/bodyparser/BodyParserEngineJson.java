@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.bodyparser;
 
 import com.fasterxml.jackson.core.JsonParseException;
@@ -24,7 +23,6 @@ import com.google.inject.Singleton;
 import ninja.ContentTypes;
 import ninja.Context;
 import ninja.exceptions.BadRequestException;
-
 import java.io.IOException;
 import java.io.InputStream;
 
@@ -46,17 +44,10 @@ public class BodyParserEngineJson implements BodyParserEngine {
     }
 
     public <T> T invoke(Context context, Class<T> classOfT) {
-        try (InputStream inputStream = context.getInputStream()) {
-            return objectMapper.readValue(inputStream, classOfT);
-        } catch (JsonParseException | JsonMappingException ex) {
-            throw new BadRequestException("Error parsing incoming Json", ex);
-        } catch (IOException e) {
-            throw new BadRequestException("Invalid Json document", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getContentType() {
-        return ContentTypes.APPLICATION_JSON;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.metrics;
 
 import static com.google.inject.matcher.Matchers.annotatedWith;
 import static com.google.inject.matcher.Matchers.any;
-
 import com.codahale.metrics.MetricRegistry;
 import com.google.inject.AbstractModule;
 
@@ -31,33 +29,6 @@ public class MetricsModule extends AbstractModule {
 
     @Override
     protected void configure() {
-
-        MetricRegistry appMetrics = new MetricRegistry();
-        bind(MetricRegistry.class).toInstance(appMetrics);
-
-        bind(MetricsService.class).to(MetricsServiceImpl.class);
-
-        TimedInterceptor timedInterceptor
-            = new TimedInterceptor(getProvider(MetricsService.class));
-        bindInterceptor(
-            any(),
-            annotatedWith(Timed.class),
-            timedInterceptor);
-
-        MeteredInterceptor meteredInterceptor
-            = new MeteredInterceptor(getProvider(MetricsService.class));
-        bindInterceptor(
-            any(),
-            annotatedWith(Metered.class),
-            meteredInterceptor);
-
-        CountedInterceptor countedInterceptor
-            = new CountedInterceptor(getProvider(MetricsService.class));
-        bindInterceptor(
-            any(),
-            annotatedWith(Counted.class),
-            countedInterceptor);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

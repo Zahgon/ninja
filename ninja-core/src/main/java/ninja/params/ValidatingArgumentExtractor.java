@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.params;
 
 import ninja.Context;
 import ninja.validation.Validator;
-
 import java.util.List;
 
 /**
@@ -30,6 +28,7 @@ import java.util.List;
 public class ValidatingArgumentExtractor<T> implements ArgumentExtractor<T> {
 
     private final ArgumentExtractor<T> wrapped;
+
     private final List<Validator<T>> validators;
 
     public ValidatingArgumentExtractor(ArgumentExtractor<T> wrapped, List<Validator<T>> validators) {
@@ -39,32 +38,16 @@ public class ValidatingArgumentExtractor<T> implements ArgumentExtractor<T> {
 
     @Override
     public T extract(Context context) {
-        final T value = this.wrapped.extract(context);
-        // Check if we already have a validation error from a previous stage
-        if (context.getValidation().hasViolation(this.wrapped.getFieldName())) {
-            return value;
-        }
-        // Apply validators
-        for (Validator<T> validator : this.validators) {
-            validator.validate(value, this.wrapped.getFieldName(), context);
-            if (context.getValidation().hasViolation(this.wrapped.getFieldName())) {
-                // Break if validation failed
-                break;
-            }
-        }
-        // Note that it is important that we return the value regardless of the outcome
-        // of validation, because in the case of primitive types, if we return null,
-        // the method won't be executed.
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<T> getExtractedType() {
-        return this.wrapped.getExtractedType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFieldName() {
-        return this.wrapped.getFieldName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

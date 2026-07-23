@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.utils;
 
 import java.util.Iterator;
@@ -25,31 +24,26 @@ import java.util.ServiceLoader;
  * replacement at the source-code level since java.util.ServiceLoader is final.
  */
 public class ForwardingServiceLoader<T> {
-    
+
     private final ServiceLoader<T> serviceLoader;
 
     public ForwardingServiceLoader(ServiceLoader<T> serviceLoader) {
         this.serviceLoader = serviceLoader;
     }
-    
+
     public Iterator<T> iterator() {
-        return this.serviceLoader.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void reload() {
-        this.serviceLoader.reload();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     static public <T> ForwardingServiceLoader<T> loadWithSystemServiceLoader(Class<T> service) {
-        return new ForwardingServiceLoader<>(
-            ServiceLoader.load(service)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     static public <T> ForwardingServiceLoader<T> loadWithSystemServiceLoader(Class<T> service, ClassLoader classLoader) {
-        return new ForwardingServiceLoader<>(
-            ServiceLoader.load(service, classLoader)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

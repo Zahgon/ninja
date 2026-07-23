@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.servlet;
 
 import java.io.IOException;
-
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
 import javax.servlet.ServletRequest;
@@ -25,19 +23,16 @@ import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
 import ninja.Context;
 import ninja.Ninja;
-
 import com.google.inject.Inject;
 import com.google.inject.Injector;
 
 /**
  * A simple servlet that allows us to run Ninja inside any servlet
  * container.
- * 
+ *
  * @author ra
- * 
  */
 public class NinjaServletDispatcher extends HttpServlet {
 
@@ -50,7 +45,6 @@ public class NinjaServletDispatcher extends HttpServlet {
     private Ninja ninja;
 
     public NinjaServletDispatcher() {
-
     }
 
     /**
@@ -61,29 +55,8 @@ public class NinjaServletDispatcher extends HttpServlet {
         this.injector = injector;
     }
 
-    
-
     @Override
-    public void service(ServletRequest req,
-                         ServletResponse resp
-                         ) throws IOException,
-            ServletException {
-
-        HttpServletRequest request = (HttpServletRequest) req;
-        HttpServletResponse response = (HttpServletResponse) resp;
-
-        ServletContext servletContext = getServletContext();
-
-        // We generate a Ninja compatible context element
-        NinjaServletContext context = (NinjaServletContext) injector.getProvider(Context.class)
-                .get();
-
-        // And populate it
-        context.init(servletContext, request, response);
-
-        // And invoke ninja on it.
-        // Ninja handles all defined routes, filters and much more:
-        ninja.onRouteRequest(context);
-
+    public void service(ServletRequest req, ServletResponse resp) throws IOException, ServletException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

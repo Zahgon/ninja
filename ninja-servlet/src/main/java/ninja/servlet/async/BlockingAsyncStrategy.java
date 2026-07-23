@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.servlet.async;
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicReference;
-
 import ninja.Context;
 import ninja.Result;
 
@@ -26,26 +24,23 @@ import ninja.Result;
  * @author James Roper
  */
 public class BlockingAsyncStrategy implements AsyncStrategy {
+
     private final CountDownLatch requestCompleteLatch = new CountDownLatch(1);
+
     private final AtomicReference<Result> result = new AtomicReference<Result>();
 
     @Override
     public void handleAsync() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Result controllerReturned() {
-        try {
-            requestCompleteLatch.await();
-            return this.result.get();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void returnResultAsync(Result result, Context context) {
-        this.result.set(result);
-        requestCompleteLatch.countDown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

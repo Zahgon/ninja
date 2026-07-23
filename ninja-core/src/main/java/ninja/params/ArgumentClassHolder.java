@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.params;
 
 /**
@@ -21,6 +20,7 @@ package ninja.params;
  * extractors/validators so they can know what type they are extracting.
  */
 public class ArgumentClassHolder {
+
     private final Class<?> argumentClass;
 
     public ArgumentClassHolder(Class<?> argumentClass) {
@@ -28,6 +28,6 @@ public class ArgumentClassHolder {
     }
 
     public Class<?> getArgumentClass() {
-        return argumentClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

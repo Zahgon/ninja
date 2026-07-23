@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.servlet.util;
 
 import javax.servlet.http.HttpServletRequest;
-
 import ninja.Context;
 import ninja.params.ArgumentExtractor;
 import ninja.servlet.NinjaServletContext;
@@ -26,23 +24,16 @@ public class RequestExtractor implements ArgumentExtractor<HttpServletRequest> {
 
     @Override
     public HttpServletRequest extract(Context context) {
-
-        if (context instanceof NinjaServletContext) {
-            return ((NinjaServletContext) context).getHttpServletRequest();
-        } else {
-            throw new RuntimeException(
-                    "RequestExtractor only works with Servlet container implementation of Context.");
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<HttpServletRequest> getExtractedType() {
-        return HttpServletRequest.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFieldName() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

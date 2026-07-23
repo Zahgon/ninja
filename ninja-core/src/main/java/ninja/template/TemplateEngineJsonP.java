@@ -13,22 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.template;
 
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.regex.Pattern;
-
 import ninja.Context;
 import ninja.Result;
 import ninja.utils.NinjaConstant;
 import ninja.utils.NinjaProperties;
 import ninja.utils.ResponseStreams;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.util.JSONPObject;
 import com.google.common.base.Strings;
@@ -40,7 +36,7 @@ import com.google.inject.Singleton;
  * with data as a parameter. Contains JSONP validation regular expression to
  * test the validness of the JSONP callback. The valid callbacks are simple
  * functions like myJsFunction or simple object path looking like:
- * something1.something2.something3 . 
+ * something1.something2.something3 .
  * See {@linkplain ninja.template.TemplateEngineJsonPValidatorTest} for supported cases tests.
  * This is a subset of rules from the
  * following article:
@@ -56,8 +52,7 @@ public class TemplateEngineJsonP implements TemplateEngine {
 
     static final String DEFAULT_CALLBACK_PARAMETER_VALUE = "onResponse";
 
-    static final Pattern CALLBACK_SECURITY_VALIDATION_REGEXP
-            = Pattern.compile("^([a-zA-Z$_]{1}[a-zA-Z0-9$_.]*[a-zA-Z0-9$_]{1}){1,}$");
+    static final Pattern CALLBACK_SECURITY_VALIDATION_REGEXP = Pattern.compile("^([a-zA-Z$_]{1}[a-zA-Z0-9$_.]*[a-zA-Z0-9$_]{1}){1,}$");
 
     private final ObjectMapper objectMapper;
 
@@ -65,33 +60,23 @@ public class TemplateEngineJsonP implements TemplateEngine {
 
     @Inject
     public TemplateEngineJsonP(ObjectMapper objectMapper, NinjaProperties properties) {
-
         this.objectMapper = objectMapper;
-        this.callbackParameterName = properties.getWithDefault(
-                NinjaConstant.NINJA_JSONP_CALLBACK_PARAMETER,
-                DEFAULT_CALLBACK_PARAMETER_NAME);
+        this.callbackParameterName = properties.getWithDefault(NinjaConstant.NINJA_JSONP_CALLBACK_PARAMETER, DEFAULT_CALLBACK_PARAMETER_NAME);
     }
 
     @Override
     public void invoke(Context context, Result result) {
-        ResponseStreams responseStreams = context.finalizeHeaders(result);
-        String callback = getCallbackName(context);
-        try (OutputStream outputStream = responseStreams.getOutputStream()) {
-            objectMapper.writeValue(outputStream, new JSONPObject(callback, result.getRenderable()));
-        } catch (IOException e) {
-            logger.error("Error while rendering jsonp.", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getContentType() {
-        return Result.APPLICATION_JSONP;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSuffixOfTemplatingEngine() {
-        // intentionally returns null...
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getCallbackName(Context context) {
@@ -99,17 +84,7 @@ public class TemplateEngineJsonP implements TemplateEngine {
         return isThisASecureCallbackName(callback) ? callback : DEFAULT_CALLBACK_PARAMETER_VALUE;
     }
 
-    /**
-     * Tests whether the given function name is a valid JSONP function
-     * name/path.
-     *
-     * @param callback Callback value to test.
-     * @return Whether the given function name is a valid JSONP function
-     * name/path.
-     */
     public static boolean isThisASecureCallbackName(String callback) {
-        return !Strings.isNullOrEmpty(callback)
-                && !callback.contains("..") 
-                && CALLBACK_SECURITY_VALIDATION_REGEXP.matcher(callback).matches();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

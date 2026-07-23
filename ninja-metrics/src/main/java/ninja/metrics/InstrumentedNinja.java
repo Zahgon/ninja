@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.metrics;
 
 import ninja.Context;
@@ -21,7 +20,6 @@ import ninja.NinjaDefault;
 import ninja.Result;
 import ninja.Route;
 import ninja.exceptions.BadRequestException;
-
 import com.codahale.metrics.Counter;
 import com.codahale.metrics.Meter;
 import com.codahale.metrics.MetricRegistry;
@@ -32,7 +30,6 @@ import com.google.inject.Inject;
  * metrics.
  *
  * @author James Moger
- *
  */
 public class InstrumentedNinja extends NinjaDefault {
 
@@ -51,66 +48,12 @@ public class InstrumentedNinja extends NinjaDefault {
 
     @Override
     public void onFrameworkStart() {
-
-        MetricRegistry metrics = metricsService.getMetricRegistry();
-
-        allRequestsMeter = metrics.meter(MetricsService.METER_ALL_REQUESTS);
-        activeRequests = metrics.counter(MetricsService.COUNTER_ACTIVE_REQUESTS);
-        badRequests = metrics.meter(MetricsService.METER_BAD_REQUESTS);
-        internalServerErrors = metrics.meter(MetricsService.METER_INTERNAL_SERVER_ERRORS);
-        routesNotFound = metrics.meter(MetricsService.METER_ROUTES_NOT_FOUND);
-
-        super.onFrameworkStart();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Timed
     public void onRouteRequest(Context.Impl context) {
-
-        activeRequests.inc();
-
-        String httpMethod = context.getMethod();
-
-        Route route = router.getRouteFor(httpMethod, context.getRequestPath());
-
-        context.setRoute(route);
-
-        if (route != null) {
-
-            allRequestsMeter.mark();
-
-            try {
-
-                Result result = route.getFilterChain().next(context);
-
-                resultHandler.handleResult(result, context);
-
-            } catch (Exception exception) {
-
-                if (exception instanceof BadRequestException) {
-
-                    badRequests.mark();
-
-                } else {
-
-                    internalServerErrors.mark();
-
-                }
-
-                Result result = onException(context, exception);
-                renderErrorResultAndCatchAndLogExceptions(result, context);
-
-            }
-
-        } else {
-            // throw a 404 "not found" because we did not find the route
-            routesNotFound.mark();
-
-            Result result = getNotFoundResult(context);
-            renderErrorResultAndCatchAndLogExceptions(result, context);
-        }
-
-        activeRequests.dec();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.build;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
-
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.concurrent.ExecutionException;
@@ -33,41 +31,32 @@ import org.zeroturnaround.exec.StartedProcess;
 import org.zeroturnaround.exec.listener.ProcessListener;
 
 public class RunClassInSeparateJvmMachine {
+
     static private final Logger log = LoggerFactory.getLogger(RunClassInSeparateJvmMachine.class);
 
     private final String name;
+
     private OutputStream output;
+
     StartedProcess activeProcess;
+
     private final AtomicBoolean restarting;
+
     // Main class that will be used to load...
     private final String classNameWithMainToRun;
+
     private final String classpath;
+
     private final List<String> jvmArguments;
+
     // basedir of project this plugin run in
     private final File mavenBaseDir;
 
-    public RunClassInSeparateJvmMachine(
-            String name,
-            String classNameWithMainToRun,
-            List<String> classpath, 
-            List<String> jvmArguments,
-            File mavenBaseDir) {
-
-        this(name,
-            classNameWithMainToRun,
-            StringUtils.join(classpath, File.pathSeparator),
-            jvmArguments,
-            mavenBaseDir);
-
+    public RunClassInSeparateJvmMachine(String name, String classNameWithMainToRun, List<String> classpath, List<String> jvmArguments, File mavenBaseDir) {
+        this(name, classNameWithMainToRun, StringUtils.join(classpath, File.pathSeparator), jvmArguments, mavenBaseDir);
     }
-    
-    public RunClassInSeparateJvmMachine(
-            String name,
-            String classNameWithMainToRun,
-            String classpath, 
-            List<String> jvmArguments,
-            File mavenBaseDir) {
 
+    public RunClassInSeparateJvmMachine(String name, String classNameWithMainToRun, String classpath, List<String> jvmArguments, File mavenBaseDir) {
         this.name = name;
         this.output = System.out;
         this.classNameWithMainToRun = classNameWithMainToRun;
@@ -75,88 +64,33 @@ public class RunClassInSeparateJvmMachine {
         this.jvmArguments = jvmArguments;
         this.mavenBaseDir = mavenBaseDir;
         this.restarting = new AtomicBoolean(false);
-
     }
 
     public OutputStream getOutput() {
-        return output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOutput(OutputStream output) {
-        this.output = output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartedProcess getActiveProcess() {
-        return activeProcess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActiveProcess(StartedProcess activeProcess) {
-        this.activeProcess = activeProcess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void restart() {
-        restarting.set(true);
-        try {
-        
-            if (this.activeProcess != null) {
-                
-                log.debug("Attempting to destroy previous {} process", name);
-                this.activeProcess.getProcess().destroy();
-                
-                log.debug("Waiting for previous {} process to terminate", name);
-                ProcessResult result =
-                    this.activeProcess.getFuture().get();
-                
-            }
-            
-            log.debug("Starting new {}", name);
-            this.activeProcess = startProcess();
-            
-        } catch (ExecutionException | InterruptedException | IOException e) {
-            log.error("Something fishy happenend. Unable to cleanly restart {}!", name, e);
-            log.error("You'll probably need to restart maven?");
-        } finally {
-            restarting.set(false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     StartedProcess startProcess() throws IOException {
-        ProcessExecutor processExecutor
-            = buildProcessExecutor();
-    
-        return processExecutor.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ProcessExecutor buildProcessExecutor() {
-        
-        List<String> commandLine = new ArrayList<>();
-
-        String javaHome = System.getProperty("java.home");
-        String javaBin = javaHome + File.separator + "bin" + File.separator
-                + "java";
-        
-        commandLine.add(javaBin);
-
-        commandLine.addAll(jvmArguments);
-
-        commandLine.add("-cp");
-        commandLine.add(classpath);
-        commandLine.add(classNameWithMainToRun);
-        
-        // not redirecting error stream used for unit tests
-        return new ProcessExecutor(commandLine)
-            .directory(mavenBaseDir)
-            .destroyOnExit()
-            .addListener(new ProcessListener() {
-                @Override
-                public void afterStop(Process process) {
-                    if (!restarting.get()) {
-                        log.error("JVM process for {} terminated (next file change will attempt to restart it)", name);
-                    }
-                }
-            })
-            .redirectErrorStream(true)
-            .redirectOutput(this.output);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

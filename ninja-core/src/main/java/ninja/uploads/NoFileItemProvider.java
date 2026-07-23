@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.uploads;
 
 import org.apache.commons.fileupload.FileItemStream;
@@ -21,14 +20,13 @@ import org.apache.commons.fileupload.FileItemStream;
 /**
  * {@link FileItemProvider} default's implementation, to indicate to not handle uploaded files, and
  * let the users deal with the request by themselves
- * 
+ *
  * @author Christian Bourgeois
  */
 public class NoFileItemProvider implements FileItemProvider {
 
     @Override
     public FileItem create(FileItemStream item) {
-        throw new UnsupportedOperationException("Not supported in NoFileItemProvider");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

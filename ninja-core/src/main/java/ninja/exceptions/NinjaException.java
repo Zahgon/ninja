@@ -13,24 +13,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.exceptions;
 
 /**
- * A convenience unchecked exception. 
+ * A convenience unchecked exception.
  * Allows you to wrap any exception (checked or unchecked) and throw it.
- * 
+ *
  * Should signal a html error 400 - bad request (the client sent something strange).
- * 
+ *
  * Useful inside controllers or filters for instance.
- * 
+ *
  * Ninja is supposed to pick it up and render an appropriate error page.
- * 
  */
-public class NinjaException extends RuntimeException {  
-    
+public class NinjaException extends RuntimeException {
+
     int httpStatus;
-    
+
     public NinjaException(int httpStatus, String httpMessage) {
         super(httpMessage);
         this.httpStatus = httpStatus;
@@ -40,9 +38,8 @@ public class NinjaException extends RuntimeException {
         super(httpMessage, cause);
         this.httpStatus = httpStatus;
     }
-    
-    public int getHttpStatus() {
-        return this.httpStatus;
-    }
 
+    public int getHttpStatus() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

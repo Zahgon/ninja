@@ -13,16 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.cache;
 
 import com.google.common.base.Supplier;
 import com.google.common.base.Suppliers;
 import ninja.utils.NinjaConstant;
 import ninja.utils.NinjaProperties;
-
 import org.slf4j.Logger;
-
 import com.google.inject.Inject;
 import com.google.inject.Injector;
 import com.google.inject.Provider;
@@ -31,47 +28,41 @@ import ninja.utils.ImplFromPropertiesFactory;
 import org.slf4j.LoggerFactory;
 
 /**
- * A provider that determines which implementation to load as a Cache based on 
+ * A provider that determines which implementation to load as a Cache based on
  * the value of a configuration key in {@link NinjaProperties} (aka application.conf).
- * 
+ *
  * The configured implementation is only resolved when its actually used vs.
  * at application startup.
- * 
- * If this variable is set the instance for that class is 
+ *
+ * If this variable is set the instance for that class is
  * instantiated and used as cache implementation.
- * 
+ *
  * If the variable is not set {@link CacheEhCacheImpl} is used by default.
  */
 @Singleton
 public class CacheProvider implements Provider<Cache> {
+
     static private final Logger logger = LoggerFactory.getLogger(CacheProvider.class);
-    
+
     private final ImplFromPropertiesFactory<Cache> factory;
+
     private final Supplier<Cache> supplier;
-    
+
     @Inject
     public CacheProvider(Injector injector, NinjaProperties ninjaProperties) {
-        this.factory = new ImplFromPropertiesFactory<>(
-            injector,
-            ninjaProperties,
-            NinjaConstant.CACHE_IMPLEMENTATION,
-            Cache.class,
-            "ninja.cache.CacheEhCacheImpl",
-            true,
-            logger);
-        
+        this.factory = new ImplFromPropertiesFactory<>(injector, ninjaProperties, NinjaConstant.CACHE_IMPLEMENTATION, Cache.class, "ninja.cache.CacheEhCacheImpl", true, logger);
         // lazy singleton
         this.supplier = Suppliers.memoize(new Supplier<Cache>() {
+
             @Override
             public Cache get() {
-                return factory.create();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
     }
 
     @Override
     public Cache get() {
-        return this.supplier.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

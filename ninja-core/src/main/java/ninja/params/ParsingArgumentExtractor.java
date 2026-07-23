@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.params;
 
 import ninja.Context;
@@ -22,7 +21,9 @@ import ninja.Context;
  * Argument extractor that parses the String argument into another type
  */
 public class ParsingArgumentExtractor<T> implements ArgumentExtractor<T> {
+
     private final ArgumentExtractor<? extends String> wrapped;
+
     private final ParamParser<T> parser;
 
     public ParsingArgumentExtractor(ArgumentExtractor<? extends String> wrapped, ParamParser<T> parser) {
@@ -32,17 +33,16 @@ public class ParsingArgumentExtractor<T> implements ArgumentExtractor<T> {
 
     @Override
     public T extract(Context context) {
-        return parser.parseParameter(wrapped.getFieldName(), wrapped.extract(context),
-                context.getValidation());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<T> getExtractedType() {
-        return parser.getParsedType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFieldName() {
-        return wrapped.getFieldName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

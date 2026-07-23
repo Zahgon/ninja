@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package ninja.postoffice;
 
 import com.google.inject.AbstractModule;
@@ -22,7 +21,6 @@ public class NinjaPostofficeModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(Postoffice.class).toProvider(PostofficeProvider.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
